@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="my" data-lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkhara — Myanglish to Burmese for Mac and iPhone</title>
+<meta name="description" content="Type Myanglish, even chat style like ny kg lrr, and get Burmese script as you type. Free, works offline. For Mac now, iPhone soon.">
+<meta name="theme-color" content="#1c0c08">
+<meta property="og:title" content="Akkhara — အင်္ဂလိပ်လို ရိုက်၊ မြန်မာလို ထွက်">
+<meta property="og:description" content="Type Myanglish, get Burmese. Free and offline, for Mac now and iPhone soon.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/padauk-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/andika-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v11M7 11l5 5 5-5M5 19.5h14"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M9 5.5h10.5v13H9L3.5 12z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3-3 3.5-6 4l-3 1.2"/></symbol>
+</svg>
+
+<header class="cover">
+  <div class="cover-in">
+    <a class="mark" href="#top" aria-label="Akkhara home">
+      <span class="mark-my" lang="my">အက္ခရာ</span>
+      <span class="mark-en">Akkhara</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#try"><span class="t" lang="my">စမ်းကြည့်</span><span class="t" lang="en">Try it</span></a>
+      <a href="#mac">Mac</a>
+      <a href="#iphone">iPhone</a>
+      <a href="#about"><span class="t" lang="my">အကြောင်း</span><span class="t" lang="en">About</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set-lang="my" lang="my">မြန်မာ</button>
+      <button type="button" data-set-lang="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="try" aria-labelledby="h1">
+    <h1 id="h1">
+      <span class="t" lang="my">အင်္ဂလိပ်လို ရိုက်၊ <br>မြန်မာလို ထွက်။</span>
+      <span class="t" lang="en">Type in English letters. <br>Get Burmese.</span>
+    </h1>
+    <p class="lede">
+      <span class="t" lang="my">ny kg lrr လို ချက်တင်သလို ရိုက်ရင်တောင် Akkhara က မြန်မာစာ ချက်ချင်း ပြောင်းပေးတယ်။ အင်တာနက် မလိုဘူး၊ အခမဲ့။</span>
+      <span class="t" lang="en">Akkhara turns Myanglish into Burmese script as you type, even chat style like ny kg lrr. It works offline, and it’s free.</span>
+    </p>
+
+    <div class="stage">
+      <div class="leaf leaf-hero" id="leaf">
+        <span class="hole hole-l" aria-hidden="true"></span>
+        <span class="hole hole-r" aria-hidden="true"></span>
+        <div class="leaf-body">
+          <div class="leaf-top">
+            <label for="typed" class="leaf-label"><span class="t" lang="my">ဒီမှာ ရိုက်ကြည့်ပါ</span><span class="t" lang="en">Type here</span></label>
+            <span class="status" id="status" aria-live="polite"></span>
+          </div>
+          <p class="written" id="written" aria-live="polite" lang="my"><span class="done" id="done"></span><span class="now" id="now"></span></p>
+          <div class="typing">
+            <input id="typed" class="typed" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ny kg lrr" aria-describedby="hint-pick hint-done hint-keep">
+            <button type="button" class="tool" id="copy"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူးမယ်</span><span class="t" lang="en">Copy</span></button>
+            <button type="button" class="tool" id="clear"><svg class="ic"><use href="#i-erase"/></svg><span class="t" lang="my">ဖျက်မယ်</span><span class="t" lang="en">Clear</span></button>
+          </div>
+        </div>
+        <span class="pin pin-done" id="hint-done"><kbd>space</kbd><kbd>space</kbd> <span class="t" lang="my">= ပြီး</span><span class="t" lang="en">= done</span></span>
+        <span class="pin pin-keep" id="hint-keep"><kbd>⇧</kbd><kbd>↩</kbd> <span class="t" lang="my">အင်္ဂလိပ်အတိုင်း ထား</span><span class="t" lang="en">keep English</span></span>
+      </div>
+
+      <div class="below">
+        <div class="strip-wrap">
+          <ol class="strip" id="strip" aria-label="Choices"></ol>
+          <span class="pin pin-pick" id="hint-pick"><kbd>1</kbd>–<kbd>6</kbd> <span class="t" lang="my">နှိပ်ပြီး ရွေး</span><span class="t" lang="en">to pick</span></span>
+          <a class="tag-soon" href="#iphone"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">iPhone အတွက် — မကြာခင် လာမယ်</span><span class="t" lang="en">iPhone: coming soon</span></a>
+        </div>
+
+        <aside class="tag" id="get" aria-labelledby="get-h">
+          <span class="cord" aria-hidden="true"></span>
+          <h2 id="get-h" class="tag-h"><svg class="ic"><use href="#i-laptop"/></svg><span class="t" lang="my">Mac အတွက် ရယူပါ</span><span class="t" lang="en">Get it for Mac</span></h2>
+          <p class="tag-p"><span class="t" lang="my">Terminal ဖွင့်၊ ဒီစာကြောင်း paste လုပ်ပြီး Return နှိပ်ပါ။</span><span class="t" lang="en">Open Terminal, paste this line, press Return.</span></p>
+          <div class="cmd">
+            <code id="cmd-install">curl -fsSL https://kaungmyatsoe13.github.io/akkhara/install.sh | zsh</code>
+            <button type="button" class="copy-cmd" data-copy="cmd-install"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူး</span><span class="t" lang="en">Copy</span></button>
+          </div>
+          <p class="tag-meta">
+            <span class="t" lang="my">macOS 13+ · Apple silicon၊ Intel</span><span class="t" lang="en">macOS 13+ · Apple silicon, Intel</span>
+            · <a href="https://github.com/KaungMyatSoe13/akkhara/releases/latest/download/Akkhara-mac.zip"><span class="t" lang="my">.zip ဒေါင်းမယ်</span><span class="t" lang="en">download .zip</span> (8 MB)</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h" class="sec-h"><span class="t" lang="my">ဘယ်လို သုံးရလဲ</span><span class="t" lang="en">How it works</span></h2>
+    <ol class="bundle">
+      <li class="leaf leaf-row">
+        <div class="keys"><kbd class="wide">ny kg lrr</kbd></div>
+        <p><span class="t" lang="my">ချက်တင်သလို ရိုက်ပါ။ စာလုံးပေါင်း သတ်မှတ်ချက် မရှိဘူး၊ ကိုယ်ရိုက်နေကျအတိုင်း ရိုက်ရုံပဲ။</span><span class="t" lang="en">Type the way you chat. There are no spelling rules to learn: write it how you always do.</span></p>
+        <span class="ex" lang="my">နေကောင်းလား</span>
+      </li>
+      <li class="leaf leaf-row">
+        <div class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div>
+        <p><span class="t" lang="my">ဖြစ်နိုင်တာ အမျိုးမျိုး ပြပေးတယ်။ နံပါတ်နှိပ်ပြီး ရွေးပါ၊ click လုပ်လည်း ရတယ်။</span><span class="t" lang="en">It shows a few choices. Press a number to pick one, or click it.</span></p>
+        <span class="ex ex-choices" lang="my"><span>သား</span><span>သာ</span><span>သါး</span></span>
+      </li>
+      <li class="leaf leaf-row">
+        <div class="keys"><kbd class="wide">space</kbd><kbd class="wide">space</kbd></div>
+        <p><span class="t" lang="my">space နှစ်ချက် (သို့) Return နဲ့ ပြီးပြီ။ စကားလုံး အတူတူ ဆက်ရိုက်လေ ပိုမှန်လေ။</span><span class="t" lang="en">Space twice, or Return, and it’s done. Type a few words together and it gets them more right.</span></p>
+        <span class="ex" lang="my">မတွေ့ရတာကြာပြီ</span>
+      </li>
+      <li class="leaf leaf-row">
+        <div class="keys"><kbd>⇧</kbd><kbd>↩</kbd></div>
+        <p><span class="t" lang="my">အင်္ဂလိပ်စကားလုံး ထားချင်ရင် ⇧↩ နှိပ်ပါ။ နောက်တစ်ခါ မှတ်ထားပေးတယ်။</span><span class="t" lang="en">Want to keep an English word? Press ⇧↩. It remembers next time.</span></p>
+        <span class="ex ex-latin">ok</span>
+      </li>
+      <li class="leaf leaf-row">
+        <div class="keys"><kbd>⇧</kbd></div>
+        <p><span class="t" lang="my">⇧ ကို တစ်ချက်တည်း နှိပ်ရင် မြန်မာ နဲ့ English ကြား ပြောင်းတယ်။</span><span class="t" lang="en">Tap ⇧ on its own to switch between Burmese and English.</span></p>
+        <span class="ex" lang="my">မြန်မာ <svg class="ic ex-swap" aria-label="⇄"><use href="#i-swap"/></svg> <span class="ex-latin">English</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="install" id="mac" aria-labelledby="mac-h">
+    <h2 id="mac-h" class="sec-h"><span class="t" lang="my">Mac မှာ ထည့်နည်း</span><span class="t" lang="en">Install on Mac</span></h2>
+    <ol class="steps">
+      <li>
+        <span class="num" lang="my">၁</span>
+        <p><span class="t" lang="my">Terminal (Applications → Utilities) ဖွင့်ပြီး ဒီစာကြောင်းကို paste လုပ်၊ Return နှိပ်ပါ။</span><span class="t" lang="en">Open Terminal (Applications → Utilities), paste this line and press Return.</span></p>
+        <div class="cmd">
+          <code id="cmd-install-2">curl -fsSL https://kaungmyatsoe13.github.io/akkhara/install.sh | zsh</code>
+          <button type="button" class="copy-cmd" data-copy="cmd-install-2"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူး</span><span class="t" lang="en">Copy</span></button>
+        </div>
+      </li>
+      <li>
+        <span class="num" lang="my">၂</span>
+        <p><span class="t" lang="my">System Settings ပွင့်လာရင် တစ်ခါပဲ ထည့်ပေးရမယ်:</span><span class="t" lang="en">If System Settings opens, add it once:</span></p>
+        <p class="path">Keyboard → Input Sources → Edit… → <b>+</b> → Burmese → <b>Akkhara</b> → Add</p>
+      </li>
+      <li>
+        <span class="num" lang="my">၃</span>
+        <p><span class="t" lang="my"><kbd>⌃</kbd> <kbd class="wide">space</kbd> နှိပ်ပြီး Akkhara ကို ရွေး၊ ဘယ် app မှာမဆို ရိုက်ရုံပဲ။</span><span class="t" lang="en">Press <kbd>⌃</kbd> <kbd class="wide">space</kbd> to choose Akkhara, then type in any app.</span></p>
+      </li>
+    </ol>
+    <details class="more">
+      <summary><span class="t" lang="my">.zip နဲ့ ဒေါင်းထားရင် (သို့) ဖြုတ်ချင်ရင်</span><span class="t" lang="en">Downloaded the .zip, or want to remove it?</span></summary>
+      <div class="more-body">
+        <p><span class="t" lang="my">Zip ကိုဖြေ၊ Akkhara.app ကို Finder မှာ ⇧⌘G နှိပ်ပြီး <code>~/Library/Input Methods</code> ထဲ ထည့်ပါ။ ပြီးရင် Terminal မှာ ဒါကို တစ်ခါ run ပါ (App Store က မဟုတ်တဲ့ app ကို macOS က တားထားလို့ပါ):</span><span class="t" lang="en">Unzip it, press ⇧⌘G in Finder and put Akkhara.app in <code>~/Library/Input Methods</code>. Then run this once in Terminal (macOS blocks apps that aren’t from the App Store):</span></p>
+        <div class="cmd">
+          <code id="cmd-zip">xattr -dr com.apple.quarantine ~/Library/Input\ Methods/Akkhara.app &amp;&amp; ~/Library/Input\ Methods/Akkhara.app/Contents/MacOS/Akkhara --install</code>
+          <button type="button" class="copy-cmd" data-copy="cmd-zip"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူး</span><span class="t" lang="en">Copy</span></button>
+        </div>
+        <p><span class="t" lang="my">ဖြုတ်ချင်ရင်: Input Sources ထဲက Akkhara ကို − နဲ့ ဖယ်ပြီး ဒါကို run ပါ:</span><span class="t" lang="en">To remove it: take Akkhara out of Input Sources with −, then run:</span></p>
+        <div class="cmd">
+          <code id="cmd-rm">rm -rf ~/Library/Input\ Methods/Akkhara.app</code>
+          <button type="button" class="copy-cmd" data-copy="cmd-rm"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူး</span><span class="t" lang="en">Copy</span></button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="iphone" id="iphone" aria-labelledby="ip-h">
+    <div class="leaf leaf-wide">
+      <span class="hole hole-l" aria-hidden="true"></span>
+      <span class="hole hole-r" aria-hidden="true"></span>
+      <div class="ip-body">
+        <h2 id="ip-h"><svg class="ic"><use href="#i-phone"/></svg>iPhone <span class="t soon" lang="my">မကြာခင်</span><span class="t soon" lang="en">coming soon</span></h2>
+        <p><span class="t" lang="my">iPhone keyboard ကို သူငယ်ချင်းတွေနဲ့ စမ်းသပ်နေတုန်းပါ။ Akkhara layout နဲ့ iPhone မြန်မာ layout နှစ်မျိုး၊ ဘာသာပြန် bar၊ စကားလုံး အကြံပြုချက်တွေ၊ keyboard အရောင်တွေ ပါတယ်။ အဆင်သင့်ဖြစ်တာနဲ့ ဒီမှာ ထည့်ပေးမယ်။</span><span class="t" lang="en">The iPhone keyboard is being tested with friends. It has two layouts (Akkhara and iPhone Burmese), the translator bar, word suggestions and keyboard colours. It will be here as soon as it’s ready.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="colophon" id="about" aria-labelledby="about-h">
+    <h2 id="about-h" class="sec-h"><span class="t" lang="my">Akkhara အကြောင်း</span><span class="t" lang="en">About Akkhara</span></h2>
+    <dl class="facts">
+      <div><dt><span class="t" lang="my">အင်တာနက် မလို</span><span class="t" lang="en">Offline</span></dt><dd><span class="t" lang="my">ရိုက်သမျှ ကိုယ့်စက်ထဲမှာပဲ နေတယ်။ ဘယ်ကိုမှ မပို့ဘူး။</span><span class="t" lang="en">What you type stays on your computer. Nothing is sent anywhere.</span></dd></div>
+      <div><dt><span class="t" lang="my">အခမဲ့</span><span class="t" lang="en">Free</span></dt><dd><span class="t" lang="my">အမြဲတမ်း အခမဲ့။ ကြော်ငြာ မရှိ၊ ဘယ်တော့မှ မရောင်းဘူး။</span><span class="t" lang="en">Free, always. No ads, and it will never be sold.</span></dd></div>
+      <div><dt><span class="t" lang="my">တကယ့် မြန်မာစကား</span><span class="t" lang="en">Real Burmese</span></dt><dd><span class="t" lang="my">နေ့စဉ်ပြောတဲ့ မြန်မာ ဝါကျ သန်း ၁၆ ကနေ သင်ယူထားတယ်။ ချက်တင် အတိုကောက်တွေလည်း ပါတယ်။</span><span class="t" lang="en">Learned from 16 million sentences of everyday spoken Burmese, chat short forms included.</span></dd></div>
+      <div><dt>Open source</dt><dd><span class="t" lang="my">Code ကို open source အဖြစ် ထုတ်ပေးမယ်။</span><span class="t" lang="en">The code will be published as open source.</span></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="cover cover-foot">
+  <div class="cover-in">
+    <span class="mark"><span class="mark-my" lang="my">အက္ခရာ</span><span class="mark-en">Akkhara</span></span>
+    <p class="foot-note"><span class="t" lang="my">မြန်မာစာကို Padauk (SIL, Open Font License) ဖြင့် ရေးထားသည်။</span><span class="t" lang="en">Burmese set in Padauk by SIL (Open Font License).</span></p>
+    <a class="foot-link" href="https://github.com/KaungMyatSoe13/akkhara"><svg class="ic"><use href="#i-git"/></svg>GitHub</a>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
