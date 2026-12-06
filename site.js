@@ -1,5 +1,5 @@
 /* Akkhara site: language switch, the live leaf demo, copy buttons.
- * The demo first plays real engine output for a few chat lines (demo-data.json); when the visitor
+ * The demo first types one chat line once, with real engine output (demo-data.json); when the visitor
  * starts typing, it loads the real web engine (engine/, about 6 MB once) and converts what they type. */
 (function () {
   "use strict";
@@ -42,7 +42,7 @@
 
   // ------------------------------------------------------------ demo state
   const el = { input: $("#typed"), done: $("#done"), now: $("#now"), strip: $("#strip"), status: $("#status"),
-               copy: $("#copy"), clear: $("#clear"), pinDone: $("#hint-done") };
+               copy: $("#copy"), clear: $("#clear") };
   const S = { done: [], typed: "", cands: [], sel: 0, auto: true, prev: "" };
   let DEMO = { phrases: [], cands: {} };
   let engine = null, engineState = "idle";       // idle | loading | ready | failed
@@ -214,28 +214,13 @@
 
   // ------------------------------------------------------------ the example plays itself
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function play() {
-    while (S.auto) {
-      for (const p of DEMO.phrases) {
-        S.typed = ""; el.input.value = "";
-        for (const ch of p) {
-          if (!S.auto) return;
-          S.typed += ch; el.input.value = S.typed;
-          update();
-          await sleep(95 + Math.random() * 70);
-        }
-        await sleep(900);
-        if (!S.auto) return;
-        el.pinDone.classList.add("lit");
-        await sleep(350);
-        el.pinDone.classList.remove("lit");
-        pick(0, " ");
-        await sleep(700);
-      }
-      await sleep(2600);
+  async function play() {        // types one example once, then waits for the visitor
+    await sleep(600);
+    for (const ch of DEMO.phrases[0]) {
       if (!S.auto) return;
-      S.done = []; render();
-      await sleep(500);
+      S.typed += ch; el.input.value = S.typed;
+      update();
+      await sleep(120 + Math.random() * 70);
     }
   }
 

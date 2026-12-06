@@ -72,17 +72,29 @@ kbd.wide { min-width: 3.6em; }
   border-block: 1px solid var(--gold);
   position: relative;
 }
-.cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: oklch(0.78 0.12 84 / 0.55); }
-.cover-foot::after { bottom: auto; top: 5px; }
-.cover-foot { margin-top: clamp(96px, 12vw, 160px); }
+/* gilt kanote (ကနုတ်) band, with a fringe of lotus petals hanging off the board */
+.kanote {
+  position: relative; height: 22px;
+  background: url("art/kanote-band.svg") 0 50% / auto 20px repeat-x, var(--vermilion-deep);
+  border-top: 1px solid var(--gold);
+}
+.kanote::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: 11px;
+  background: url("art/kanote-petals.svg") 50% 0 / auto 11px repeat-x;
+  pointer-events: none; z-index: 2;
+}
+.cover-foot .kanote { border-top: 0; border-bottom: 1px solid var(--gold); }
+.cover-foot .kanote::after { top: auto; bottom: calc(100% + 1px); transform: scaleY(-1); }
+.cover-foot { margin-top: clamp(110px, 13vw, 176px); }
 .cover-in {
   width: var(--wrap); margin-inline: auto;
   display: flex; align-items: center; gap: 28px;
-  min-height: 76px; padding-block: 10px;
+  min-height: 64px; padding-block: 8px;
 }
-.mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.mark { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark-logo { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 2px 3px oklch(0.2 0.06 30 / 0.45)); }
 .mark-my { font: 700 30px/1.4 var(--my); }
-.mark-en { font: 600 13px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.mark-en { font: 600 13px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 4px; }
 .nav { display: flex; gap: 26px; margin-left: auto; }
 .nav a { text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .nav a:hover { border-color: var(--on-red); }
@@ -96,7 +108,7 @@ kbd.wide { min-width: 3.6em; }
 .langs button[aria-pressed="true"] { background: var(--on-red); color: var(--vermilion-deep); }
 
 /* ------------------------------------------------ hero */
-.hero { width: var(--wrap); margin: clamp(24px, 2.8vw, 44px) auto 0; }
+.hero { width: var(--wrap); margin: clamp(20px, 2.2vw, 38px) auto 0; }
 h1 {
   margin: 0;
   font: 700 clamp(40px, 5.2vw, 78px)/1.32 var(--my);
@@ -116,9 +128,12 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   position: relative;
   color: var(--ink);
   background:
-    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 14px / 100% 1px no-repeat,
-    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 calc(100% - 14px) / 100% 1px no-repeat,
-    linear-gradient(90deg, var(--leaf-edge) 0 var(--edge, 5px), transparent var(--edge, 5px) calc(100% - var(--edge, 5px)), var(--leaf-edge) 0),
+    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 11px / 100% 1px no-repeat,
+    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 15px / 100% 1px no-repeat,
+    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 calc(100% - 15px) / 100% 1px no-repeat,
+    linear-gradient(var(--leaf-rail), var(--leaf-rail)) 0 calc(100% - 11px) / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--vermilion-deep) 0 var(--edge, 5px), var(--gold) 0 calc(var(--edge, 5px) + 1.5px), transparent 0 calc(100% - var(--edge, 5px) - 1.5px), var(--gold) 0 calc(100% - var(--edge, 5px)), var(--vermilion-deep) 0),
+    url("art/fibre.svg"),
     var(--leaf);
   border-radius: 22px / 50%;
   box-shadow: 0 1px 0 var(--leaf-hi) inset, 0 18px 40px -18px oklch(0.08 0.03 30 / 0.8), 0 3px 8px oklch(0.08 0.03 30 / 0.4);
@@ -127,8 +142,17 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .hole {
   position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%;
   background: var(--board);
-  box-shadow: inset 0 2px 3px oklch(0.05 0.02 30 / 0.9), 0 0 0 3px oklch(0.70 0.10 72 / 0.5);
+  /* the hole sits in a small blank ring, left clear of writing */
+  box-shadow: inset 0 2px 3px oklch(0.05 0.02 30 / 0.9), 0 0 0 5px var(--leaf-hi), 0 0 0 6px var(--leaf-rail);
 }
+/* the hero leaf's ends: red lacquer, gilt frame, a kanote spray (as on gilded manuscript leaves) */
+.leaf-end {
+  position: absolute; top: 0; bottom: 0; width: var(--end, 128px);
+  background: url("art/kanote-end.svg") 50% 50% / auto 68% no-repeat, var(--vermilion);
+  box-shadow: inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim);
+}
+.leaf-end-l { left: 0; border-radius: 34px 0 0 34px / 46% 0 0 46%; box-shadow: inset -2px 0 0 var(--gold), inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim); }
+.leaf-end-r { right: 0; border-radius: 0 34px 34px 0 / 0 46% 46% 0; box-shadow: inset 2px 0 0 var(--gold), inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim); }
 .hole-l { left: calc(var(--hole-x) - 9px); }
 .hole-r { right: calc(var(--hole-x) - 9px); }
 
@@ -194,7 +218,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 /* ------------------------------------------------ choices + the download tag */
 .below {
   display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--hole-x) * 2); gap: 32px;
-  margin-top: 30px; align-items: start;
+  margin-top: 24px; align-items: start;
 }
 .strip-wrap { position: relative; padding-top: 4px; }
 .strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; min-height: 64px; }
@@ -277,19 +301,21 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   margin: 0 0 32px; font: 700 clamp(28px, 3vw, 40px)/1.5 var(--latin); color: var(--on-board);
   letter-spacing: -0.015em;
 }
+.sec-h::after { content: ""; display: block; width: 140px; height: 24px; margin-top: 4px; background: url("art/kanote-sprig.svg") 0 50% / contain no-repeat; }
 .sec-h [lang="my"] { font: 700 clamp(30px, 3.2vw, 44px)/1.6 var(--my); letter-spacing: 0; }
 .how, .install, .iphone, .colophon { width: var(--wrap); margin: clamp(96px, 11vw, 150px) auto 0; }
 
 /* how it works: a bundle of leaves */
 .bundle { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; position: relative; }
-.bundle::before, .bundle::after { content: ""; position: absolute; top: -18px; bottom: -18px; width: 3px; background: var(--vermilion); border-radius: 2px; }
+.bundle::before, .bundle::after { content: ""; position: absolute; top: -18px; bottom: -18px; width: 5px; margin-left: -1px; background: url("art/cord.svg") 0 0 / 5px auto repeat-y; border-radius: 3px; }
 .bundle::before { left: 34px; }
 .bundle::after { right: 34px; }
 .bundle .leaf { z-index: 1; }
 .leaf-row {
   display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: 28px;
-  padding: 22px 64px; border-radius: 18px / 50%;
+  padding: 26px 64px 26px 92px; border-radius: 18px / 50%;
 }
+.folio { position: absolute; left: 50px; top: 50%; translate: 0 -54%; font: 400 15px/1 var(--my); color: var(--ink-soft); }
 .leaf-row::before, .leaf-row::after {
   content: ""; position: absolute; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%;
   background: var(--vermilion-deep); box-shadow: inset 0 1px 2px oklch(0.05 0.02 30 / 0.9);
@@ -348,8 +374,6 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 
 /* footer */
 .cover-foot .cover-in { min-height: 96px; flex-wrap: wrap; gap: 16px 32px; }
-.foot-note { margin: 0; font-size: 14px; opacity: 0.9; }
-.foot-note [lang="my"] { font-size: 15px; }
 .foot-link { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 .foot-link:hover { text-decoration: underline; }
 
@@ -358,6 +382,8 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   :root { --hole-x: 160px; }
   .leaf-body { padding-inline: 80px; }
   .hole-l { left: 36px; } .hole-r { right: 36px; }
+  .leaf-end { --end: 20px; background-image: none; }
+  .leaf-end-l { box-shadow: inset -1.5px 0 0 var(--gold); } .leaf-end-r { box-shadow: inset 1.5px 0 0 var(--gold); }
   .below { grid-template-columns: minmax(0, 1fr) 380px; }
   .cord { display: none; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -374,6 +400,10 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .langs button { padding: 7px 11px; }
   .tag-meta { white-space: normal; }
   .mark-my { font-size: 26px; }
+  .mark-logo { width: 34px; height: 34px; }
+  .mark-en { display: none; }
+  .leaf-end { display: none; }
+  .leaf-end-l { border-radius: 26px 0 0 26px / 30px 0 0 30px; } .leaf-end-r { border-radius: 0 26px 26px 0 / 0 30px 30px 0; }
   .leaf-hero { border-radius: 26px / 30px; }
   .leaf-body { padding: 26px 22px 20px; }
   .hole { width: 12px; height: 12px; margin-top: -6px; top: 26px; }
@@ -391,7 +421,8 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .strip li button, .strip li:first-child button { font-size: 19px; padding: 0 14px 0 6px; gap: 7px; }
   .strip li:nth-child(n+4) button { font-size: 17px; }
   .pin-pick { margin-top: 12px; }
-  .leaf-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 22px 38px; border-radius: 18px / 40px; --edge: 2px; translate: none !important; }
+  .folio { left: 30px; top: 22px; translate: none; }
+  .leaf-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 48px 38px 26px; border-radius: 18px / 40px; --edge: 2px; translate: none !important; }
   .bundle::before { left: 16px; } .bundle::after { right: 16px; }
   .leaf-row::before { left: 12px; } .leaf-row::after { right: 12px; }
   .leaf-row .ex { grid-column: 1; }
@@ -409,7 +440,3 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .written .fresh { animation: none; }
   .strip li button { transition: none; }
 }
-
-.pin { transition: color 0.3s var(--ease); }
-.pin.lit { color: var(--gold); }
-.pin.lit kbd { border-color: var(--gold); }
