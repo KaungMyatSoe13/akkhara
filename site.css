@@ -146,13 +146,10 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   box-shadow: inset 0 2px 3px oklch(0.05 0.02 30 / 0.9), 0 0 0 5px var(--leaf-hi), 0 0 0 6px var(--leaf-rail);
 }
 /* the hero leaf's ends: red lacquer, gilt frame, a kanote spray (as on gilded manuscript leaves) */
-.leaf-end {
-  position: absolute; top: 0; bottom: 0; width: var(--end, 128px);
-  background: url("art/kanote-end.svg") 50% 50% / auto 68% no-repeat, var(--vermilion);
-  box-shadow: inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim);
-}
-.leaf-end-l { left: 0; border-radius: 34px 0 0 34px / 46% 0 0 46%; box-shadow: inset -2px 0 0 var(--gold), inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim); }
-.leaf-end-r { right: 0; border-radius: 0 34px 34px 0 / 0 46% 46% 0; box-shadow: inset 2px 0 0 var(--gold), inset 0 0 0 5px var(--vermilion), inset 0 0 0 6px var(--gold-dim); }
+/* the hero leaf's ends: a band of red lacquer with a gilt line, as on gilded manuscript leaves */
+.leaf-end { position: absolute; top: 0; bottom: 0; width: var(--end, 30px); background: var(--vermilion); }
+.leaf-end-l { left: 0; border-radius: 34px 0 0 34px / 46% 0 0 46%; box-shadow: inset -2px 0 0 var(--gold); }
+.leaf-end-r { right: 0; border-radius: 0 34px 34px 0 / 0 46% 46% 0; box-shadow: inset 2px 0 0 var(--gold); }
 .hole-l { left: calc(var(--hole-x) - 9px); }
 .hole-r { right: calc(var(--hole-x) - 9px); }
 
@@ -179,12 +176,23 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   to { clip-path: inset(0 0 0 0); filter: blur(0); }
 }
 
-.typing { display: flex; align-items: center; gap: 10px; border-top: 1px dashed var(--leaf-rail); padding-top: 14px; }
+.typing { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+/* the box you type in: lighter than the leaf, sunk into it, so it reads as a field */
+.field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+  background: oklch(0.95 0.03 86); border: 1.5px solid var(--leaf-edge); border-radius: 12px;
+  padding: 0 16px; cursor: text;
+  box-shadow: inset 0 2px 5px oklch(0.35 0.07 55 / 0.28);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field .ic { width: 24px; height: 24px; color: var(--ink-soft); }
+.field:hover { border-color: var(--ink-soft); }
+.field:focus-within { border-color: var(--vermilion); box-shadow: inset 0 2px 5px oklch(0.35 0.07 55 / 0.28), 0 0 0 3px oklch(0.50 0.165 33 / 0.28); }
 .typed {
   flex: 1; min-width: 0;
   font: 500 22px/1.3 var(--ui);
   color: var(--ink); caret-color: var(--vermilion);
-  background: none; border: 0; padding: 6px 0;
+  background: none; border: 0; padding: 11px 0;
 }
 .typed::placeholder { color: var(--ink-soft); opacity: 1; }
 .typed:focus-visible { outline: none; }
@@ -382,8 +390,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   :root { --hole-x: 160px; }
   .leaf-body { padding-inline: 80px; }
   .hole-l { left: 36px; } .hole-r { right: 36px; }
-  .leaf-end { --end: 20px; background-image: none; }
-  .leaf-end-l { box-shadow: inset -1.5px 0 0 var(--gold); } .leaf-end-r { box-shadow: inset 1.5px 0 0 var(--gold); }
+  .leaf-end { --end: 20px; }
   .below { grid-template-columns: minmax(0, 1fr) 380px; }
   .cord { display: none; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -410,7 +417,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .hole-l { left: 16px; } .hole-r { right: 16px; }
   .leaf-top { padding-inline: 14px; }
   .typing { flex-wrap: wrap; }
-  .typed { flex-basis: 100%; }
+  .field { flex-basis: 100%; padding-inline: 12px; }
   .leaf-hero { padding-bottom: 20px; }
   .pin-done, .pin-keep { position: static; margin: 6px 0 0 22px; color: var(--ink-soft); }
   .pin-done::before, .pin-done::after, .pin-keep::before, .pin-keep::after { display: none; }

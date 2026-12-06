@@ -142,6 +142,8 @@
     render();
   }
 
+  // a click anywhere on the box (the icon too) puts the caret in it
+  $(".field").addEventListener("pointerdown", (e) => { if (e.target !== el.input) { e.preventDefault(); el.input.focus(); } });
   el.input.addEventListener("focus", () => takeOver());
   el.input.addEventListener("pointerdown", () => takeOver());
 
