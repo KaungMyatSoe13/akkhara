@@ -2,6 +2,8 @@
 <html lang="my" data-lang="my">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://api.k-the.dev; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akkhara — Myanglish to Burmese for Mac and iPhone</title>
 <meta name="description" content="Type Myanglish, even chat style like ny kg lrr, and get Burmese script as you type. Free, works offline. For Mac now, iPhone soon.">
@@ -38,6 +40,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#try"><span class="t" lang="my">စမ်းကြည့်</span><span class="t" lang="en">Try it</span></a>
       <a href="#mac">Mac</a>
+      <a href="#windows">Windows</a>
       <a href="#iphone">iPhone</a>
       <a href="#about"><span class="t" lang="my">အကြောင်း</span><span class="t" lang="en">About</span></a>
     </nav>
@@ -87,6 +90,7 @@
           <ol class="strip" id="strip" aria-label="Choices"></ol>
           <span class="pin pin-pick" id="hint-pick"><kbd>1</kbd>–<kbd>6</kbd> <span class="t" lang="my">နှိပ်ပြီး ရွေး</span><span class="t" lang="en">to pick</span></span>
           <a class="wrong" id="wrong" href="#feedback" hidden><span class="t" lang="my">စကားလုံး မှားနေလား။ ပြောပြပါ</span><span class="t" lang="en">Wrong word? Tell us</span></a>
+          <a class="tag-soon" href="#windows"><svg class="ic"><use href="#i-laptop"/></svg><span class="t" lang="my">Windows အတွက် — စမ်းသပ် version</span><span class="t" lang="en">Windows: test version</span></a>
           <a class="tag-soon" href="#iphone"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">iPhone အတွက် — မကြာခင် လာမယ်</span><span class="t" lang="en">iPhone: coming soon</span></a>
         </div>
 
@@ -181,6 +185,37 @@
     </details>
   </section>
 
+  <section class="install" id="windows" aria-labelledby="win-h">
+    <h2 id="win-h" class="sec-h"><span class="t" lang="my">Windows မှာ ထည့်နည်း</span><span class="t" lang="en">Install on Windows</span> <span class="sec-tag"><span class="t" lang="my">စမ်းသပ် version</span><span class="t" lang="en">test version</span></span></h2>
+    <ol class="steps">
+      <li>
+        <span class="num" lang="my">၁</span>
+        <p><span class="t" lang="my">Setup ကို ဒေါင်းပါ။ Browser က “ဒေါင်းခဲ့တာ နည်းတယ်” လို့ ပြောရင် <b>Keep</b> ကို နှိပ်ပါ။</span><span class="t" lang="en">Download the setup. If your browser says it isn’t commonly downloaded, choose <b>Keep</b>.</span></p>
+        <a class="dl" id="win-dl" href="https://github.com/KaungMyatSoe13/akkhara/releases/latest"><svg class="ic"><use href="#i-laptop"/></svg><span class="t" lang="my">Windows အတွက် ဒေါင်းမယ်</span><span class="t" lang="en">Download for Windows</span></a>
+        <p class="tag-meta"><span class="t" lang="my">Windows 10၊ 11 · 7 MB</span><span class="t" lang="en">Windows 10, 11 · 7 MB</span></p>
+      </li>
+      <li>
+        <span class="num" lang="my">၂</span>
+        <p><span class="t" lang="my">ဖိုင်ကို ဖွင့်ပါ။ “Windows protected your PC” ပေါ်လာရင်:</span><span class="t" lang="en">Open it. If “Windows protected your PC” appears:</span></p>
+        <p class="path">More info → <b>Run anyway</b> → Yes → <b>Install</b></p>
+        <p class="fine"><span class="t" lang="my">Akkhara က အခမဲ့ ဖြစ်လို့ Microsoft ဆီက လက်မှတ် (ပိုက်ဆံပေးရတာ) မဝယ်ထားလို့ ပြတာပါ။</span><span class="t" lang="en">Windows shows this because Akkhara is free and has no paid Microsoft certificate.</span></p>
+      </li>
+      <li>
+        <span class="num" lang="my">၃</span>
+        <p><span class="t" lang="my"><kbd>⊞ Win</kbd> <kbd class="wide">space</kbd> နှိပ်ပြီး <b>Akkhara (Myanglish)</b> ကို ရွေးပါ။ Taskbar မှာ <b lang="my">က</b> ပေါ်လာမယ်။</span><span class="t" lang="en">Press <kbd>⊞ Win</kbd> <kbd class="wide">space</kbd> and choose <b>Akkhara (Myanglish)</b>. The taskbar shows <b lang="my">က</b>.</span></p>
+      </li>
+    </ol>
+    <details class="more">
+      <summary><span class="t" lang="my">စာရင်းထဲ မတွေ့ရင်၊ ဖြုတ်ချင်ရင်</span><span class="t" lang="en">Not in the list? Want to remove it?</span></summary>
+      <div class="more-body">
+        <p><span class="t" lang="my">စာရင်းထဲ မပါရင် Start menu ကနေ <b>Akkhara Settings</b> ဖွင့်ပြီး <b>Add to my keyboards</b> နှိပ်ပါ။ ဖွင့်ထားပြီးသား app တွေကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</span><span class="t" lang="en">If it isn’t in the list, open <b>Akkhara Settings</b> from the Start menu and click <b>Add to my keyboards</b>. Close and reopen apps that were already open.</span></p>
+        <p><span class="t" lang="my">Taskbar က <b lang="my">က</b> ကို right-click နှိပ်ရင် settings၊ update စစ်တာ၊ အကြံပြုချက် ပို့တာ ရှိတယ်။ မြန်မာစာကို select လုပ်ပြီး <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>M</kbd> နှိပ်ရင် Myanglish ဖြစ်သွားမယ်။</span><span class="t" lang="en">Right-click <b lang="my">က</b> in the taskbar for settings, updates and feedback. Select Burmese text and press <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>M</kbd> to turn it into Myanglish.</span></p>
+        <p><span class="t" lang="my">ဖြုတ်ချင်ရင်:</span><span class="t" lang="en">To remove it:</span> <span class="path">Settings → Apps → Installed apps → <b>Akkhara</b> → Uninstall</span></p>
+        <p class="fine" id="win-sum" hidden><span class="t" lang="my">ဖိုင် စစ်ချင်ရင် SHA-256:</span><span class="t" lang="en">To check the file, SHA-256:</span> <code></code></p>
+      </div>
+    </details>
+  </section>
+
   <section class="iphone" id="iphone" aria-labelledby="ip-h">
     <div class="leaf leaf-wide">
       <span class="hole hole-l" aria-hidden="true"></span>
@@ -211,6 +246,7 @@
           </select></span></label>
         <label class="fb-row fb-wide"><span class="fb-l"><span class="t" lang="my">တခြား ပြောချင်တာ</span><span class="t" lang="en">Anything else</span></span>
           <span class="field field-area"><textarea name="message" id="fb-message" maxlength="1500" rows="3"></textarea></span></label>
+        <div class="fb-check fb-wide" id="fb-check"></div>
         <label class="fb-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
         <div class="fb-send fb-wide">
           <button type="submit" class="send" id="fb-send"><svg class="ic"><use href="#i-send"/></svg><span class="t" lang="my">ပို့မယ်</span><span class="t" lang="en">Send</span></button>
