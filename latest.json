@@ -3,5 +3,12 @@
     "version": "0.2.0",
     "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.0/Akkhara-mac.zip",
     "notes": "New: ⌘M turns selected Burmese into Myanglish. You can hide the list of choices (a small tip shows your letters). One-click Check for updates. Optional Help improve Akkhara (off by default)."
+  },
+  "windows": {
+    "version": "0.1.0",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.1.0/Akkhara-windows-setup.exe",
+    "sha256": "17096df589fe58445ccd90e5e77b589020f00eff4041df3a9720be95f942189d",
+    "sig": "WsNy/sAd7P4B3oE5gt0P13lShR6zVmZ02QOVhs8+8v3XYSOUFSWIi5Fmxg586ozMBV8A1j+FftqII+x7808DAA==",
+    "notes": "Akkhara for Windows 0.1.0, test version. Type Myanglish, get Burmese. Signed one-click updates."
   }
 }

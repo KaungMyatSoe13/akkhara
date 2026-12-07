@@ -235,9 +235,15 @@
     } else if (S.auto) play();
   }).catch(() => {});
 
-  // ------------------------------------------------------------ newest Mac download (latest.json)
+  // ------------------------------------------------------------ newest downloads (latest.json)
+  const OURS = /^https:\/\/github\.com\/KaungMyatSoe13\/akkhara\/releases\/download\//;
   fetch("latest.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
-    if (d.mac && d.mac.url) $("#mac-zip").href = d.mac.url;
+    if (d.mac && OURS.test(d.mac.url)) $("#mac-zip").href = d.mac.url;
+    if (d.windows && OURS.test(d.windows.url)) $("#win-dl").href = d.windows.url;
+    if (d.windows && /^[0-9a-f]{64}$/.test(d.windows.sha256 || "")) {
+      $("#win-sum code").textContent = d.windows.sha256;
+      $("#win-sum").hidden = false;
+    }
   }).catch(() => {});
 
   // ------------------------------------------------------------ feedback
@@ -251,6 +257,35 @@
     setTimeout(() => $("#fb-expected").focus({ preventScroll: true }), 500);
   });
   function say(state, my, en) { fb.status.dataset.state = state; fb.status.innerHTML = T(my, en); }
+
+  // Cloudflare's bot check (Turnstile). Loaded only once someone starts using the form; most people see nothing.
+  const SITEKEY = "0x4AAAAAAGkbxy1wJI8bDIFN";
+  let check = { token: "", id: null, loading: null };
+  function loadCheck() {
+    if (check.loading) return check.loading;
+    check.loading = new Promise((ok, fail) => {
+      window.akkCheckReady = ok;
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=akkCheckReady&render=explicit";
+      sc.async = true;
+      sc.onerror = () => { check.loading = null; fail(new Error("check")); };
+      document.head.appendChild(sc);
+    }).then(() => {
+      check.id = window.turnstile.render("#fb-check", {
+        sitekey: SITEKEY, action: "feedback", appearance: "interaction-only", "response-field": false,
+        callback: (t) => { check.token = t; },
+        "expired-callback": () => { check.token = ""; },
+        "error-callback": () => { check.token = ""; },
+      });
+    });
+    return check.loading;
+  }
+  async function checkToken() {
+    await loadCheck();
+    for (let i = 0; i < 60 && !check.token; i++) await new Promise((r) => setTimeout(r, 250));   // up to 15 s
+    return check.token;
+  }
+  fb.form.addEventListener("focusin", () => loadCheck().catch(() => {}), { once: true });
   fb.form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(fb.form));
@@ -261,15 +296,23 @@
     }
     fb.send.disabled = true;
     say("", "ပို့နေတယ်…", "Sending…");
+    let status = 0;
     try {
+      const cf = await checkToken().catch(() => "");
+      if (!cf) { status = 403; throw new Error("check"); }
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, lang: root.dataset.lang, t: Date.now() - opened }) });
+        body: JSON.stringify({ ...v, cf, lang: root.dataset.lang, t: Date.now() - opened }) });
+      status = r.status;
       if (!r.ok) throw new Error(r.status);
       fb.form.reset();
       say("ok", "ရပြီ၊ ကျေးဇူးပါ။ ဒါနဲ့ Akkhara ကို ပြင်ပါမယ်။", "Got it, thank you. We’ll use it to fix Akkhara.");
     } catch (err) {
-      say("error", "မပို့နိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
+      if (status === 422) say("error", "Link တွေ မထည့်ပါနဲ့။ ဖယ်ပြီး ပြန်ပို့ပါ။", "Please take out any links, then send again.");
+      else if (status === 429) say("error", "ခဏ စောင့်ပြီး ပြန်ပို့ပါ။", "Too many at once. Wait a minute and try again.");
+      else if (status === 403) say("error", "Robot မဟုတ်ကြောင်း စစ်လို့ မရသေးပါ။ အပေါ်က အကွက်ကို စစ်ပြီး ပြန်ပို့ပါ။", "We couldn’t check you’re not a robot. Complete the check above and try again.");
+      else say("error", "မပို့နိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
     }
+    if (check.id !== null && window.turnstile) { check.token = ""; window.turnstile.reset(check.id); }   // each check works once
     fb.send.disabled = false;
   });
 
