@@ -1,10 +1,10 @@
 {
   "mac": {
-    "version": "0.2.1",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.1/Akkhara-mac.zip",
-    "sha256": "c8a8b525f29ea7ea58ed5b59fff0affdfd132cb1feed2bb55d2d5f81f3377dfa",
-    "sig": "MztNr76CQbvdQEZVPNrYpv0gjq3C7KWjOD5dBTlelOFaYaObI8CPTQa/QYh47tCBw1HShgqaRC239WYsUJ83DQ==",
-    "notes": "Security update: updates are now signed and checked before they install. Letters you keep in English are never shared."
+    "version": "0.2.2",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.2/Akkhara-mac.zip",
+    "sha256": "d5cc1add6c786a27c6fd8a76c2fbee544cb3e6e3bac14ac20808fb9b59eb9029",
+    "sig": "QpvLh0ioT3E8figADoZzUFi+EawN9JswvESaiYBmCq5tMg3ZV+TruVWQpz5tlQVBEW9e6htJjDB+fFPbMvalBA==",
+    "notes": "Akkhara for Mac 0.2.2: menu bar icon is now the အ logo, same as iPhone"
   },
   "windows": {
     "version": "0.1.1",
