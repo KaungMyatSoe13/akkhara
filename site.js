@@ -240,6 +240,11 @@
   fetch("latest.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
     if (d.mac && OURS.test(d.mac.url)) $("#mac-zip").href = d.mac.url;
     if (d.windows && OURS.test(d.windows.url)) $("#win-dl").href = d.windows.url;
+    if (d.android && OURS.test(d.android.url)) $("#and-dl").href = d.android.url;
+    if (d.android && /^[0-9a-f]{64}$/.test(d.android.sha256 || "")) {
+      $("#and-sum code").textContent = d.android.sha256;
+      $("#and-sum").hidden = false;
+    }
     if (d.windows && /^[0-9a-f]{64}$/.test(d.windows.sha256 || "")) {
       $("#win-sum code").textContent = d.windows.sha256;
       $("#win-sum").hidden = false;

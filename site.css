@@ -280,7 +280,8 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .tag-soon { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 15px; color: var(--on-board-soft); text-decoration: none; border-bottom: 1px solid var(--board-line); padding-bottom: 2px; }
 .tag-soon:hover { color: var(--on-board); }
 .tag-soon [lang="my"] { font-size: 16px; }
-.tag-soon + .tag-soon { margin-left: 26px; }
+.soon-row { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 22px; }
+.soon-row .tag-soon { margin-top: 0; }
 .strip-wrap .pin-pick { display: flex; }
 
 .cmd {
