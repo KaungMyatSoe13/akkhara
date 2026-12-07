@@ -24,6 +24,7 @@
   <symbol id="i-erase" viewBox="0 0 24 24"><path d="M9 5.5h10.5v13H9L3.5 12z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/></symbol>
   <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M9.3 9.5h.01M12.6 9.5h.01M15.9 9.5h.01M18 9.5h.01M7.5 14.5h9"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 11.5l15.5-7-6 15.5-2.5-6.5z"/><path d="M11 13.5l8.5-9"/></symbol>
   <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3-3 3.5-6 4l-3 1.2"/></symbol>
 </svg>
 
@@ -85,6 +86,7 @@
         <div class="strip-wrap">
           <ol class="strip" id="strip" aria-label="Choices"></ol>
           <span class="pin pin-pick" id="hint-pick"><kbd>1</kbd>–<kbd>6</kbd> <span class="t" lang="my">နှိပ်ပြီး ရွေး</span><span class="t" lang="en">to pick</span></span>
+          <a class="wrong" id="wrong" href="#feedback" hidden><span class="t" lang="my">စကားလုံး မှားနေလား။ ပြောပြပါ</span><span class="t" lang="en">Wrong word? Tell us</span></a>
           <a class="tag-soon" href="#iphone"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">iPhone အတွက် — မကြာခင် လာမယ်</span><span class="t" lang="en">iPhone: coming soon</span></a>
         </div>
 
@@ -98,7 +100,7 @@
           </div>
           <p class="tag-meta">
             <span class="t" lang="my">macOS 13+ · Apple silicon၊ Intel</span><span class="t" lang="en">macOS 13+ · Apple silicon, Intel</span>
-            · <a href="https://github.com/KaungMyatSoe13/akkhara/releases/latest/download/Akkhara-mac.zip"><span class="t" lang="my">.zip ဒေါင်းမယ်</span><span class="t" lang="en">download .zip</span> (8 MB)</a>
+            · <a id="mac-zip" href="https://github.com/KaungMyatSoe13/akkhara/releases"><span class="t" lang="my">.zip ဒေါင်းမယ်</span><span class="t" lang="en">download .zip</span> (8 MB)</a>
           </p>
         </aside>
       </div>
@@ -190,10 +192,39 @@
     </div>
   </section>
 
+  <section class="feedback" id="feedback" aria-labelledby="fb-h">
+    <h2 id="fb-h" class="sec-h"><span class="t" lang="my">အကြံပြုရန်</span><span class="t" lang="en">Feedback</span></h2>
+    <p class="sec-p"><span class="t" lang="my">စကားလုံး မှားတာ၊ မပါတာ တွေ့ရင် ဒီမှာ ပြောပြပါ။ ဒီလိုနဲ့ Akkhara ပိုကောင်းလာမယ်။</span><span class="t" lang="en">Found a wrong or missing word? Tell us here. That’s how Akkhara gets better.</span></p>
+    <form class="leaf leaf-form" id="fb-form" novalidate>
+      <span class="hole hole-l" aria-hidden="true"></span>
+      <span class="hole hole-r" aria-hidden="true"></span>
+      <div class="fb-grid">
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">ဘာရိုက်ခဲ့လဲ</span><span class="t" lang="en">What you typed</span></span>
+          <span class="field"><input name="typed" id="fb-typed" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ny kg lrr"></span></label>
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">ဘာထွက်စေချင်လဲ</span><span class="t" lang="en">What you wanted</span></span>
+          <span class="field"><input name="expected" id="fb-expected" maxlength="160" autocomplete="off" lang="my" placeholder="နေကောင်းလား"></span></label>
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">Akkhara က ဘာပေးလဲ</span><span class="t" lang="en">What Akkhara gave</span> <em class="opt"><span class="t" lang="my">(မဖြစ်မနေ မဟုတ်)</span><span class="t" lang="en">(optional)</span></em></span>
+          <span class="field"><input name="got" id="fb-got" maxlength="160" autocomplete="off" lang="my"></span></label>
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">ဘယ်မှာ သုံးတာလဲ</span><span class="t" lang="en">Where</span></span>
+          <span class="field"><select name="platform" id="fb-platform">
+            <option value="web">Website</option><option value="mac">Mac</option><option value="android">Android</option><option value="windows">Windows</option><option value="ios">iPhone</option><option value="other">Other</option>
+          </select></span></label>
+        <label class="fb-row fb-wide"><span class="fb-l"><span class="t" lang="my">တခြား ပြောချင်တာ</span><span class="t" lang="en">Anything else</span></span>
+          <span class="field field-area"><textarea name="message" id="fb-message" maxlength="1500" rows="3"></textarea></span></label>
+        <label class="fb-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="fb-send fb-wide">
+          <button type="submit" class="send" id="fb-send"><svg class="ic"><use href="#i-send"/></svg><span class="t" lang="my">ပို့မယ်</span><span class="t" lang="en">Send</span></button>
+          <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+          <p class="fb-note"><span class="t" lang="my">နာမည်၊ အီးမေးလ် မမေးပါ။</span><span class="t" lang="en">We don’t ask for your name or email.</span> <a href="privacy.html"><span class="t" lang="my">ကိုယ်ရေး အချက်အလက်</span><span class="t" lang="en">Privacy</span></a></p>
+        </div>
+      </div>
+    </form>
+  </section>
+
   <section class="colophon" id="about" aria-labelledby="about-h">
     <h2 id="about-h" class="sec-h"><span class="t" lang="my">Akkhara အကြောင်း</span><span class="t" lang="en">About Akkhara</span></h2>
     <dl class="facts">
-      <div><dt><span class="t" lang="my">အင်တာနက် မလို</span><span class="t" lang="en">Offline</span></dt><dd><span class="t" lang="my">ရိုက်သမျှ ကိုယ့်စက်ထဲမှာပဲ နေတယ်။ ဘယ်ကိုမှ မပို့ဘူး။</span><span class="t" lang="en">What you type stays on your computer. Nothing is sent anywhere.</span></dd></div>
+      <div><dt><span class="t" lang="my">အင်တာနက် မလို</span><span class="t" lang="en">Offline</span></dt><dd><span class="t" lang="my">ရိုက်သမျှ ကိုယ့်စက်ထဲမှာပဲ နေတယ်။ “Help improve Akkhara” ကို ကိုယ်တိုင် ဖွင့်မှသာ ရွေးလိုက်တဲ့ စကားလုံးတွေကို ပို့တယ်။</span><span class="t" lang="en">What you type stays on your computer. Only if you turn on “Help improve Akkhara” does it share the words you pick.</span></dd></div>
       <div><dt><span class="t" lang="my">အခမဲ့</span><span class="t" lang="en">Free</span></dt><dd><span class="t" lang="my">အမြဲတမ်း အခမဲ့။ ကြော်ငြာ မရှိ၊ ဘယ်တော့မှ မရောင်းဘူး။</span><span class="t" lang="en">Free, always. No ads, and it will never be sold.</span></dd></div>
       <div><dt><span class="t" lang="my">တကယ့် မြန်မာစကား</span><span class="t" lang="en">Real Burmese</span></dt><dd><span class="t" lang="my">နေ့စဉ်ပြောတဲ့ မြန်မာ ဝါကျ သန်း ၁၆ ကနေ သင်ယူထားတယ်။ ချက်တင် အတိုကောက်တွေလည်း ပါတယ်။</span><span class="t" lang="en">Learned from 16 million sentences of everyday spoken Burmese, chat short forms included.</span></dd></div>
       <div><dt>Open source</dt><dd><span class="t" lang="my">Code ကို open source အဖြစ် ထုတ်ပေးမယ်။</span><span class="t" lang="en">The code will be published as open source.</span></dd></div>
@@ -205,7 +236,8 @@
   <div class="kanote" aria-hidden="true"></div>
   <div class="cover-in">
     <span class="mark"><img class="mark-logo" src="logo-64.png" srcset="logo-128.png 2x" width="40" height="40" alt=""><span class="mark-my" lang="my">အက္ခရာ</span><span class="mark-en">Akkhara</span></span>
-    <a class="foot-link" href="https://github.com/KaungMyatSoe13/akkhara"><svg class="ic"><use href="#i-git"/></svg>GitHub</a>
+    <a class="foot-link" href="privacy.html"><span class="t" lang="my">ကိုယ်ရေး အချက်အလက်</span><span class="t" lang="en">Privacy</span></a>
+    <a class="foot-link foot-git" href="https://github.com/KaungMyatSoe13/akkhara"><svg class="ic"><use href="#i-git"/></svg>GitHub</a>
   </div>
 </footer>
 

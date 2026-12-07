@@ -311,7 +311,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 }
 .sec-h::after { content: ""; display: block; width: 140px; height: 24px; margin-top: 4px; background: url("art/kanote-sprig.svg") 0 50% / contain no-repeat; }
 .sec-h [lang="my"] { font: 700 clamp(30px, 3.2vw, 44px)/1.6 var(--my); letter-spacing: 0; }
-.how, .install, .iphone, .colophon { width: var(--wrap); margin: clamp(96px, 11vw, 150px) auto 0; }
+.how, .install, .iphone, .feedback, .colophon { width: var(--wrap); margin: clamp(96px, 11vw, 150px) auto 0; }
 
 /* how it works: a bundle of leaves */
 .bundle { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; position: relative; }
@@ -371,6 +371,46 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .ip-body p { margin: 0; color: var(--ink); max-width: 62ch; }
 .ip-body p [lang="my"] { font-size: 17.5px; line-height: 1.85; }
 
+/* feedback: a leaf to write on */
+.sec-p { margin: -14px 0 28px; max-width: 62ch; color: var(--on-board-soft); }
+.sec-p [lang="my"] { font-size: 17.5px; line-height: 1.85; }
+.leaf-form { margin: 0; border-radius: 28px / 72px; padding: 40px 110px 34px; }
+.leaf-form .hole-l { left: 46px; } .leaf-form .hole-r { right: 46px; }
+.fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+.fb-wide { grid-column: 1 / -1; }
+.fb-row { display: grid; gap: 6px; }
+.fb-l { font-size: 15px; font-weight: 650; color: var(--ink); }
+.fb-l [lang="my"] { font-size: 16.5px; }
+.fb-l .opt { font-style: normal; font-weight: 400; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  flex: 1; min-width: 0; font: 500 18px/1.4 var(--ui); color: var(--ink); caret-color: var(--vermilion);
+  background: none; border: 0; padding: 10px 0; outline: none; resize: vertical;
+}
+.field input[lang="my"] { font: 700 20px/1.5 var(--my); padding-block: 6px; }
+.field input::placeholder { color: oklch(0.55 0.05 60); opacity: 1; }
+.field select { appearance: none; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a3a22' stroke-width='1.8'/%3E%3C/svg%3E") right 2px center no-repeat; padding-right: 22px; }
+.field-area { align-items: stretch; }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 4px; }
+.send {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 650 16px/1 var(--ui); color: var(--on-red); background: var(--vermilion);
+  border: 0; border-radius: 999px; padding: 13px 24px; cursor: pointer;
+  box-shadow: 0 6px 14px -8px oklch(0.2 0.08 30 / 0.9); transition: background 0.2s;
+}
+.send [lang="my"] { font: 700 17px/1 var(--my); }
+.send:hover { background: var(--vermilion-deep); }
+.send:disabled { opacity: 0.6; cursor: progress; }
+.send .ic { width: 18px; height: 18px; }
+.fb-status { margin: 0; font-weight: 600; color: var(--ink); }
+.fb-status [lang="my"] { font-size: 16.5px; }
+.fb-status[data-state="error"] { color: var(--vermilion-deep); }
+.fb-note { margin: 0 0 0 auto; font-size: 14px; color: var(--ink-soft); }
+.fb-note [lang="my"] { font-size: 15px; }
+.wrong { display: block; width: fit-content; margin: 14px 0 0; font-size: 15px; color: var(--gold); text-underline-offset: 0.25em; }
+.wrong [lang="my"] { font-size: 16px; }
+.wrong[hidden] { display: none; }
+
 /* colophon */
 .facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); }
 .facts div { padding: 26px 28px 30px; border-left: 1px solid var(--board-line); }
@@ -384,6 +424,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .cover-foot .cover-in { min-height: 96px; flex-wrap: wrap; gap: 16px 32px; }
 .foot-link { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 .foot-link:hover { text-decoration: underline; }
+.foot-git { margin-left: 0; }
 
 /* ------------------------------------------------ smaller screens */
 @media (max-width: 1100px) {
@@ -440,6 +481,10 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .facts div, .facts div:first-child, .facts div:nth-child(3) { border-left: 0; padding: 20px 0; border-top: 1px solid var(--board-line); }
   .facts div:first-child { border-top: 0; }
   .foot-link { margin-left: 0; }
+  .leaf-form { padding: 40px 24px 28px; border-radius: 22px / 40px; --edge: 2px; }
+  .leaf-form .hole { top: 22px; margin-top: 0; width: 12px; height: 12px; } .leaf-form .hole-l { left: 16px; } .leaf-form .hole-r { right: 16px; }
+  .fb-grid { grid-template-columns: minmax(0, 1fr); }
+  .fb-note { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -447,3 +492,22 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .written .fresh { animation: none; }
   .strip li button { transition: none; }
 }
+
+/* ------------------------------------------------ privacy page */
+.doc { width: min(860px, 100% - 2 * var(--gut)); margin: clamp(36px, 5vw, 64px) auto 0; }
+.doc h1.sec-h { margin-bottom: 8px; }
+.doc-date { margin: 0 0 28px; color: var(--on-board-soft); font-size: 15px; }
+.doc-date [lang="my"] { font-size: 16px; }
+.leaf-doc { padding: 30px 56px; border-radius: 24px / 60px; }
+.leaf-doc p { margin: 0; color: var(--ink); }
+.leaf-doc p + p { margin-top: 8px; }
+.doc-lead { font-weight: 650; font-size: 19px; }
+.doc section { margin-top: 44px; }
+.doc h2 { margin: 0 0 10px; font: 700 22px/1.5 var(--latin); color: var(--on-board); }
+.doc h2 [lang="my"] { font: 700 22px/1.7 var(--my); }
+.doc section p, .doc li { color: var(--on-board-soft); max-width: 70ch; }
+.doc [lang="my"] { line-height: 1.85; }
+.doc ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.doc li::marker { color: var(--gold-dim); }
+.doc a { color: var(--on-board); }
+@media (max-width: 760px) { .leaf-doc { padding: 26px 28px; border-radius: 20px / 40px; } }

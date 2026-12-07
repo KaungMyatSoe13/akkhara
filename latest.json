@@ -1,0 +1,7 @@
+{
+  "mac": {
+    "version": "0.2.0",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.0/Akkhara-mac.zip",
+    "notes": "New: ⌘M turns selected Burmese into Myanglish. You can hide the list of choices (a small tip shows your letters). One-click Check for updates. Optional Help improve Akkhara (off by default)."
+  }
+}
