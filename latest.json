@@ -7,11 +7,11 @@
     "notes": "Security update: updates are now signed and checked before they install. Letters you keep in English are never shared."
   },
   "windows": {
-    "version": "0.1.0",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.1.0/Akkhara-windows-setup.exe",
-    "sha256": "17096df589fe58445ccd90e5e77b589020f00eff4041df3a9720be95f942189d",
-    "sig": "WsNy/sAd7P4B3oE5gt0P13lShR6zVmZ02QOVhs8+8v3XYSOUFSWIi5Fmxg586ozMBV8A1j+FftqII+x7808DAA==",
-    "notes": "Akkhara for Windows 0.1.0, test version. Type Myanglish, get Burmese. Signed one-click updates."
+    "version": "0.1.1",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.1.1/Akkhara-windows-setup.exe",
+    "sha256": "9095af00e01c37d9fed7fde3b5bb20f6246bc92f1bbcbdf170d7749856001b94",
+    "sig": "fC2alvqHNAxebrRWHfhlwKmga8tog4vn/i4sSRPZZo/G40t5Wule53TvEe0VHvZPSpCTplKtjQGOuFydWWDzBg==",
+    "notes": "Akkhara for Windows 0.1.1 (test version): new အ logo, optional Ctrl+Shift to switch keyboards (Akkhara Settings)"
   },
   "android": {
     "version": "0.1.0",
