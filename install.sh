@@ -2,7 +2,9 @@
 # Akkhara for Mac: installs the Myanglish → Burmese input method for this user.
 #   curl -fsSL https://kaungmyatsoe13.github.io/akkhara/install.sh | zsh
 set -e
-URL="https://github.com/KaungMyatSoe13/akkhara/releases/latest/download/Akkhara-mac.zip"
+# the newest Mac version is listed in latest.json (Android and Windows have their own releases)
+URL=$(curl -fsSL "https://k-the.dev/akkhara/latest.json" 2>/dev/null | plutil -extract mac.url raw -o - - 2>/dev/null) \
+  || URL="https://github.com/KaungMyatSoe13/akkhara/releases/download/v0.1.1/Akkhara-mac.zip"
 DEST="$HOME/Library/Input Methods"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT

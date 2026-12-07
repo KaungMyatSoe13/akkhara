@@ -76,6 +76,7 @@
 
   function renderStrip() {
     el.strip.innerHTML = "";
+    if ($("#wrong")) $("#wrong").hidden = true;
     if (!S.typed.trim()) {
       const li = document.createElement("li");
       li.className = "empty";
@@ -90,6 +91,7 @@
       el.strip.append(li);
       return;
     }
+    if ($("#wrong")) $("#wrong").hidden = S.auto || !S.cands.length;
     S.cands.forEach((c, i) => {
       const li = document.createElement("li");
       const b = document.createElement("button");
@@ -232,6 +234,44 @@
       S.typed = DEMO.phrases[0]; el.input.value = S.typed; update();
     } else if (S.auto) play();
   }).catch(() => {});
+
+  // ------------------------------------------------------------ newest Mac download (latest.json)
+  fetch("latest.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+    if (d.mac && d.mac.url) $("#mac-zip").href = d.mac.url;
+  }).catch(() => {});
+
+  // ------------------------------------------------------------ feedback
+  const API = "https://api.k-the.dev/akkhara/v1/feedback";
+  const fb = { form: $("#fb-form"), status: $("#fb-status"), send: $("#fb-send"), wrong: $("#wrong") };
+  const opened = Date.now();
+  fb.wrong.addEventListener("click", () => {     // "Wrong word?" under the demo: fill in what was typed
+    $("#fb-typed").value = S.typed.trim() || S.prev.trim();
+    $("#fb-got").value = S.cands[S.sel] || "";
+    $("#fb-platform").value = "web";
+    setTimeout(() => $("#fb-expected").focus({ preventScroll: true }), 500);
+  });
+  function say(state, my, en) { fb.status.dataset.state = state; fb.status.innerHTML = T(my, en); }
+  fb.form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(fb.form));
+    if (!v.expected.trim() && !v.message.trim()) {
+      say("error", "ဘာထွက်စေချင်လဲ (သို့) တခြား ပြောချင်တာ တစ်ခုခု ရေးပေးပါ။", "Please fill in what you wanted, or write a message.");
+      $("#fb-expected").focus();
+      return;
+    }
+    fb.send.disabled = true;
+    say("", "ပို့နေတယ်…", "Sending…");
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...v, lang: root.dataset.lang, t: Date.now() - opened }) });
+      if (!r.ok) throw new Error(r.status);
+      fb.form.reset();
+      say("ok", "ရပြီ၊ ကျေးဇူးပါ။ ဒါနဲ့ Akkhara ကို ပြင်ပါမယ်။", "Got it, thank you. We’ll use it to fix Akkhara.");
+    } catch (err) {
+      say("error", "မပို့နိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
+    }
+    fb.send.disabled = false;
+  });
 
   setLang(saved === "en" || saved === "my" ? saved : "my");
   render();
