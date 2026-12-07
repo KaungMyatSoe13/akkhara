@@ -14,10 +14,10 @@
     "notes": "Akkhara for Windows 0.1.2 (test version): the installer asks once whether to turn on Help improve Akkhara (Yes / No)"
   },
   "android": {
-    "version": "0.1.1",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.1/Akkhara-android.apk",
-    "sha256": "592e6c440a0ae9b623a73410e2250d9ca966b8aa8aeb0a1b4a7587e6da1ae1e5",
-    "sig": "J5HiDqFCSDl1mpmqi0RyFVdDWkBp/Xyqa11X3yVTzcHExesWJxDqk4LgktMVzOghgMJ1GWBZPbMNVJPHHUelBA==",
-    "notes": "Akkhara for Android 0.1.1 (test version): new အ app icon, same as iPhone"
+    "version": "0.1.2",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.2/Akkhara-android.apk",
+    "sha256": "f397c8b823b79b247d71a13b3901c21bd62d900a2373689579a344850262e8c8",
+    "sig": "khK+2R4CxcnO1RY0JRKJOTW87JsJSViIBQrqS4jOyCafbXvdHH/1kd2V/jC2q0wc+GVGdpign5PgLHoQv75fBQ==",
+    "notes": "Akkhara for Android 0.1.2 (test version): the app asks once whether to turn on Help improve Akkhara (Yes / No)"
   }
 }
