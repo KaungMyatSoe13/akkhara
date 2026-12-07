@@ -251,6 +251,62 @@
     }
   }).catch(() => {});
 
+  // ------------------------------------------------------------ download: one device at a time
+  // Without this script every panel shows, one under another. With it, the tabs pick one; the visitor's own
+  // device is picked first, and old links (#mac, #windows, #android, #iphone) open their tab.
+  const get = $("#get");
+  const tabs = [...document.querySelectorAll(".pf")];
+  const panels = tabs.map((t) => document.getElementById(t.dataset.tab));
+  function show(name) {
+    tabs.forEach((t, i) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+  }
+  function guessDevice() {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return "android";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
+    if (/Windows/.test(ua)) return "windows";
+    return "mac";
+  }
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (!panels.some((p) => p.id === h)) return false;
+    show(h);
+    get.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    return true;
+  }
+  if (get && tabs.length) {
+    get.classList.add("tabs-on");
+    $(".pf-list").setAttribute("role", "tablist");
+    $(".pf-list").setAttribute("aria-labelledby", "get-h");
+    tabs.forEach((t, i) => {
+      t.setAttribute("role", "tab");
+      t.id = "tab-" + t.dataset.tab;
+      t.setAttribute("aria-controls", t.dataset.tab);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", t.id);
+      t.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(t.dataset.tab);
+        history.replaceState(null, "", "#" + t.dataset.tab);
+      });
+      t.addEventListener("keydown", (e) => {
+        const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        const next = tabs[(n + tabs.length) % tabs.length];
+        show(next.dataset.tab);
+        next.focus();
+      });
+    });
+    if (!fromHash()) show(guessDevice());
+    addEventListener("hashchange", fromHash);
+  }
+
   // ------------------------------------------------------------ feedback
   const API = "https://api.k-the.dev/akkhara/v1/feedback";
   const fb = { form: $("#fb-form"), status: $("#fb-status"), send: $("#fb-send"), wrong: $("#wrong") };
