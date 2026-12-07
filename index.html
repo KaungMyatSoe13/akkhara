@@ -41,6 +41,7 @@
       <a href="#try"><span class="t" lang="my">စမ်းကြည့်</span><span class="t" lang="en">Try it</span></a>
       <a href="#mac">Mac</a>
       <a href="#windows">Windows</a>
+      <a href="#android">Android</a>
       <a href="#iphone">iPhone</a>
       <a href="#about"><span class="t" lang="my">အကြောင်း</span><span class="t" lang="en">About</span></a>
     </nav>
@@ -90,8 +91,11 @@
           <ol class="strip" id="strip" aria-label="Choices"></ol>
           <span class="pin pin-pick" id="hint-pick"><kbd>1</kbd>–<kbd>6</kbd> <span class="t" lang="my">နှိပ်ပြီး ရွေး</span><span class="t" lang="en">to pick</span></span>
           <a class="wrong" id="wrong" href="#feedback" hidden><span class="t" lang="my">စကားလုံး မှားနေလား။ ပြောပြပါ</span><span class="t" lang="en">Wrong word? Tell us</span></a>
-          <a class="tag-soon" href="#windows"><svg class="ic"><use href="#i-laptop"/></svg><span class="t" lang="my">Windows အတွက် — စမ်းသပ် version</span><span class="t" lang="en">Windows: test version</span></a>
-          <a class="tag-soon" href="#iphone"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">iPhone အတွက် — မကြာခင် လာမယ်</span><span class="t" lang="en">iPhone: coming soon</span></a>
+          <div class="soon-row">
+            <a class="tag-soon" href="#windows"><svg class="ic"><use href="#i-laptop"/></svg><span class="t" lang="my">Windows အတွက် — စမ်းသပ် version</span><span class="t" lang="en">Windows: test version</span></a>
+            <a class="tag-soon" href="#android"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">Android အတွက် — စမ်းသပ် version</span><span class="t" lang="en">Android: test version</span></a>
+            <a class="tag-soon" href="#iphone"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">iPhone အတွက် — မကြာခင် လာမယ်</span><span class="t" lang="en">iPhone: coming soon</span></a>
+          </div>
         </div>
 
         <aside class="tag" id="get" aria-labelledby="get-h">
@@ -212,6 +216,36 @@
         <p><span class="t" lang="my">Taskbar က <b lang="my">က</b> ကို right-click နှိပ်ရင် settings၊ update စစ်တာ၊ အကြံပြုချက် ပို့တာ ရှိတယ်။ မြန်မာစာကို select လုပ်ပြီး <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>M</kbd> နှိပ်ရင် Myanglish ဖြစ်သွားမယ်။</span><span class="t" lang="en">Right-click <b lang="my">က</b> in the taskbar for settings, updates and feedback. Select Burmese text and press <kbd>Ctrl</kbd> <kbd>⇧</kbd> <kbd>M</kbd> to turn it into Myanglish.</span></p>
         <p><span class="t" lang="my">ဖြုတ်ချင်ရင်:</span><span class="t" lang="en">To remove it:</span> <span class="path">Settings → Apps → Installed apps → <b>Akkhara</b> → Uninstall</span></p>
         <p class="fine" id="win-sum" hidden><span class="t" lang="my">ဖိုင် စစ်ချင်ရင် SHA-256:</span><span class="t" lang="en">To check the file, SHA-256:</span> <code></code></p>
+      </div>
+    </details>
+  </section>
+
+  <section class="install" id="android" aria-labelledby="and-h">
+    <h2 id="and-h" class="sec-h"><span class="t" lang="my">Android မှာ ထည့်နည်း</span><span class="t" lang="en">Install on Android</span> <span class="sec-tag"><span class="t" lang="my">စမ်းသပ် version</span><span class="t" lang="en">test version</span></span></h2>
+    <ol class="steps">
+      <li>
+        <span class="num" lang="my">၁</span>
+        <p><span class="t" lang="my">ဖုန်းကနေ ဒေါင်းပါ။ Chrome က “harmful ဖြစ်နိုင်တယ်” လို့ ပြောရင် <b>Download anyway</b> ကို နှိပ်ပါ။</span><span class="t" lang="en">Download it on your phone. If Chrome says the file might be harmful, tap <b>Download anyway</b>.</span></p>
+        <a class="dl" id="and-dl" href="https://github.com/KaungMyatSoe13/akkhara/releases"><svg class="ic"><use href="#i-phone"/></svg><span class="t" lang="my">Android အတွက် ဒေါင်းမယ်</span><span class="t" lang="en">Download for Android</span></a>
+        <p class="tag-meta"><span class="t" lang="my">Android 7 နဲ့ အထက် · 25 MB</span><span class="t" lang="en">Android 7 or newer · 25 MB</span></p>
+      </li>
+      <li>
+        <span class="num" lang="my">၂</span>
+        <p><span class="t" lang="my">ဖိုင်ကို ဖွင့်ပြီး ထည့်ပါ။ ခွင့်တောင်းရင်:</span><span class="t" lang="en">Open the file and install it. If Android asks:</span></p>
+        <p class="path">Settings → <b>Allow from this source</b> → back → <b>Install</b></p>
+        <p class="fine"><span class="t" lang="my">Play Protect က သတိပေးရင် <b>More details → Install anyway</b>။ Play Store မှာ မတင်ရသေးလို့ ပြတာပါ။</span><span class="t" lang="en">If Play Protect warns you: <b>More details → Install anyway</b>. It shows this because Akkhara isn’t on the Play Store yet.</span></p>
+      </li>
+      <li>
+        <span class="num" lang="my">၃</span>
+        <p><span class="t" lang="my"><b>Akkhara</b> app ကို ဖွင့်ပြီး ပြထားတဲ့ အဆင့်တွေအတိုင်း keyboard ကို ဖွင့်ပါ။ ပြီးရင် ဘယ် app မှာမဆို ရိုက်ရုံပဲ။</span><span class="t" lang="en">Open the <b>Akkhara</b> app and follow its steps to turn on the keyboard. Then type in any app.</span></p>
+      </li>
+    </ol>
+    <details class="more">
+      <summary><span class="t" lang="my">Update လုပ်ချင်ရင်၊ ဖြုတ်ချင်ရင်</span><span class="t" lang="en">Updating, or removing it</span></summary>
+      <div class="more-body">
+        <p><span class="t" lang="my">Akkhara app → Settings → <b>Check for updates</b> ကို နှိပ်ရင် version အသစ်ကို တစ်ချက်တည်းနဲ့ ထည့်ပေးတယ်။ Akkhara ကိုယ်တိုင် လက်မှတ်ထိုးထားတဲ့ version ကိုပဲ လက်ခံတယ်။</span><span class="t" lang="en">In the Akkhara app, Settings → <b>Check for updates</b> installs a new version in one tap. It only accepts versions signed by Akkhara.</span></p>
+        <p><span class="t" lang="my">ဖြုတ်ချင်ရင် Akkhara icon ကို ဖိထားပြီး <b>Uninstall</b> ကို နှိပ်ပါ။</span><span class="t" lang="en">To remove it, press and hold the Akkhara icon and tap <b>Uninstall</b>.</span></p>
+        <p class="fine" id="and-sum" hidden><span class="t" lang="my">ဖိုင် စစ်ချင်ရင် SHA-256:</span><span class="t" lang="en">To check the file, SHA-256:</span> <code></code></p>
       </div>
     </details>
   </section>

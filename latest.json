@@ -12,5 +12,12 @@
     "sha256": "17096df589fe58445ccd90e5e77b589020f00eff4041df3a9720be95f942189d",
     "sig": "WsNy/sAd7P4B3oE5gt0P13lShR6zVmZ02QOVhs8+8v3XYSOUFSWIi5Fmxg586ozMBV8A1j+FftqII+x7808DAA==",
     "notes": "Akkhara for Windows 0.1.0, test version. Type Myanglish, get Burmese. Signed one-click updates."
+  },
+  "android": {
+    "version": "0.1.0",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.0/Akkhara-android.apk",
+    "sha256": "ca11d818f930138538105319832af42e140906c3306b63aad536519f791552a4",
+    "sig": "J0kaGYGNPEW0a4qApxwdnVg5w7gfAq1WLBUHkgU0EJ5Xd4+th0OQTt9QdH/VQwJCkS8m3oVW1vulWtz0IHwfCQ==",
+    "notes": "Akkhara for Android 0.1.0, test version. Type Myanglish, get Burmese, in any app."
   }
 }
