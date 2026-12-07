@@ -14,10 +14,10 @@
     "notes": "Akkhara for Windows 0.1.2 (test version): the installer asks once whether to turn on Help improve Akkhara (Yes / No)"
   },
   "android": {
-    "version": "0.1.2",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.2/Akkhara-android.apk",
-    "sha256": "f397c8b823b79b247d71a13b3901c21bd62d900a2373689579a344850262e8c8",
-    "sig": "khK+2R4CxcnO1RY0JRKJOTW87JsJSViIBQrqS4jOyCafbXvdHH/1kd2V/jC2q0wc+GVGdpign5PgLHoQv75fBQ==",
-    "notes": "Akkhara for Android 0.1.2 (test version): the app asks once whether to turn on Help improve Akkhara (Yes / No)"
+    "version": "0.1.3",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.3/Akkhara-android.apk",
+    "sha256": "3870df2b814c4311d3b8690e2c7a2e75763f8ffc4ce2cd118aa9dd25dbfe7f16",
+    "sig": "wDCc531EiaFg6mEp0HkcirMlM50s9Mf/oGIWEEhOLERH7XnjXJnfRu5g6uFy1fNSpktD65ggfcfeUwgNTS6OAg==",
+    "notes": "Akkhara for Android 0.1.3 (test version): keyboard sits right in dark mode, typing fixed on Android 7.0, updates work on Android 7.0, English words in the app's Burmese text"
   }
 }
