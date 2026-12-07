@@ -315,7 +315,7 @@
       if (status === 422) say("error", "Link တွေ မထည့်ပါနဲ့။ ဖယ်ပြီး ပြန်ပို့ပါ။", "Please take out any links, then send again.");
       else if (status === 429) say("error", "ခဏ စောင့်ပြီး ပြန်ပို့ပါ။", "Too many at once. Wait a minute and try again.");
       else if (status === 403) say("error", "Robot မဟုတ်ကြောင်း စစ်လို့ မရသေးပါ။ အပေါ်က အကွက်ကို စစ်ပြီး ပြန်ပို့ပါ။", "We couldn’t check you’re not a robot. Complete the check above and try again.");
-      else say("error", "မပို့နိုင်သေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
+      else say("error", "မပို့နိုင်သေးပါ။ internet စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
     }
     if (check.id !== null && window.turnstile) { check.token = ""; window.turnstile.reset(check.id); }   // each check works once
     fb.send.disabled = false;
