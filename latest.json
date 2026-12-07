@@ -1,10 +1,10 @@
 {
   "mac": {
-    "version": "0.2.2",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.2/Akkhara-mac.zip",
-    "sha256": "d5cc1add6c786a27c6fd8a76c2fbee544cb3e6e3bac14ac20808fb9b59eb9029",
-    "sig": "QpvLh0ioT3E8figADoZzUFi+EawN9JswvESaiYBmCq5tMg3ZV+TruVWQpz5tlQVBEW9e6htJjDB+fFPbMvalBA==",
-    "notes": "Akkhara for Mac 0.2.2: menu bar icon is now the အ logo, same as iPhone"
+    "version": "0.2.3",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.2.3/Akkhara-mac.zip",
+    "sha256": "03b4a26f00002bf46465760e296a25473b4a3284236515c9cd2196e6411fd9ad",
+    "sig": "2UEtjHIYQeZ32NDhfEm3Dni/LhuVEJkEAdMwJ7lpV3f2OR+2zowuWOsRWkznUlDFWowW16O1uNNFngMSQowWDg==",
+    "notes": "Akkhara for Mac 0.2.3: asks once whether to turn on Help improve Akkhara (Yes / No)"
   },
   "windows": {
     "version": "0.1.2",
