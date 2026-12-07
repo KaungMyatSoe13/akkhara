@@ -14,10 +14,10 @@
     "notes": "Akkhara for Windows 0.1.1 (test version): new အ logo, optional Ctrl+Shift to switch keyboards (Akkhara Settings)"
   },
   "android": {
-    "version": "0.1.0",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.0/Akkhara-android.apk",
-    "sha256": "ca11d818f930138538105319832af42e140906c3306b63aad536519f791552a4",
-    "sig": "J0kaGYGNPEW0a4qApxwdnVg5w7gfAq1WLBUHkgU0EJ5Xd4+th0OQTt9QdH/VQwJCkS8m3oVW1vulWtz0IHwfCQ==",
-    "notes": "Akkhara for Android 0.1.0, test version. Type Myanglish, get Burmese, in any app."
+    "version": "0.1.1",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.1/Akkhara-android.apk",
+    "sha256": "592e6c440a0ae9b623a73410e2250d9ca966b8aa8aeb0a1b4a7587e6da1ae1e5",
+    "sig": "J5HiDqFCSDl1mpmqi0RyFVdDWkBp/Xyqa11X3yVTzcHExesWJxDqk4LgktMVzOghgMJ1GWBZPbMNVJPHHUelBA==",
+    "notes": "Akkhara for Android 0.1.1 (test version): new အ app icon, same as iPhone"
   }
 }
