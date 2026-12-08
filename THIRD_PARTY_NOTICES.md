@@ -25,7 +25,7 @@ datasets below, so they carry those datasets' terms.
 | Burmese loanwords | English Wiktionary contributors, https://en.wiktionary.org | CC BY-SA 4.0 | Whole-word list |
 | myWord | Ye Kyaw Thu, https://github.com/ye-kyaw-thu/myWord | MIT | Word list and counts (only the `.txt` files) |
 | myanmar-words | myanmartools, https://github.com/myanmartools/myanmar-words | MIT | Word list |
-| Myanmar spoken corpus | freococo, https://huggingface.co/datasets/freococo/myanmar_spoken_corpus | free use ("universal freedom", per its card) | Syllable and word language models |
+| Myanmar spoken corpus | freococo, https://huggingface.co/datasets/freococo/myanmar_spoken_corpus | CC BY 4.0 (page tag; the card text says "Universal Freedom License"; derived from FineWeb 2, ODC-By 1.0) | Syllable and word language models |
 | myG2P ver2.0 | Ye Kyaw Thu et al., https://github.com/ye-kyaw-thu/myG2P | CC BY-NC-SA 4.0 | `engine/model/nc/` only |
 | my-en-transliteration | PhuePwint, https://huggingface.co/datasets/PhuePwint/my-en-transliteration | CC BY-NC-SA 4.0 | `engine/model/nc/` only |
 
