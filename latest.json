@@ -14,10 +14,10 @@
     "notes": "Akkhara for Windows 0.3.1 (beta): Credits & licences button in Akkhara Settings; full licence notices in LICENSES.txt"
   },
   "android": {
-    "version": "0.3.0",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.3.0/Akkhara-android.apk",
-    "sha256": "8d8adf7e117218d1827dd83688d2904f7a9acb6d1ecd374bd63d9cf702446d91",
-    "sig": "RXu/UdSttND6BBlk1E1jg3v5aL3RQJXwkCWFXADHmU++hGn/o/FrM4RZ6SAxK2VHlp7w1F5mGeoqKlJjbuSwAg==",
-    "notes": "Akkhara for Android 0.3.0 (test version): all platforms now share one version number"
+    "version": "0.3.1",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.3.1/Akkhara-android.apk",
+    "sha256": "cec5062d97889e9e114cd79c613476949beafe7bf272e974bbb5adad95bfdeaf",
+    "sig": "1UunsDWvGIt1OdHouuQeP4/bM7hUjd4wHluvC/UfR2Yzut8e4rUCtAfz50lte7MyBLkxDy7wZkALzUR3mLlzDw==",
+    "notes": "Akkhara for Android 0.3.1 (beta): Credits & licences in Settings (works offline)"
   }
 }
