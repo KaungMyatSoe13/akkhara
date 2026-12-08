@@ -54,7 +54,7 @@
 <main id="top">
   <section class="hero" id="try" aria-labelledby="h1">
     <h1 id="h1">
-      <span class="t" lang="my">အင်္ဂလိပ်လို ရိုက်လိုက်၊ <br>မြန်မာလို ရေးပြီးသား။</span>
+      <span class="t" lang="my"><span class="nw">အင်္ဂလိပ်လို ရိုက်လိုက်၊</span> <br><span class="nw">မြန်မာလို ရေးပြီးသား။</span></span>
       <span class="t" lang="en">Type in English letters. <br>Get Burmese.</span>
     </h1>
     <p class="lede">
@@ -290,7 +290,12 @@
   </section>
 
   <section class="feedback" id="feedback" aria-labelledby="fb-h">
-    <h2 id="fb-h" class="sec-h"><span class="t" lang="my">Akkhara ကို ပိုကောင်းအောင် ကူညီပေးပါ</span><span class="t" lang="en">Feedback</span></h2>
+    <h2 id="fb-h" class="sec-h"><span class="t" lang="my">အကြံပြုရန်၊ ဆက်သွယ်ရန်</span><span class="t" lang="en">Feedback &amp; contact</span></h2>
+    <div class="fb-tabs" role="tablist" aria-label="Form">
+      <button type="button" role="tab" id="tab-word" aria-controls="pane-word" aria-selected="true"><span class="t" lang="my">စကားလုံး အကြံပြု</span><span class="t" lang="en">Suggest a word</span></button>
+      <button type="button" role="tab" id="tab-contact" aria-controls="pane-contact" aria-selected="false" tabindex="-1"><span class="t" lang="my">ဆက်သွယ်ရန်</span><span class="t" lang="en">Contact me</span></button>
+    </div>
+    <div class="fb-pane" id="pane-word" role="tabpanel" aria-labelledby="tab-word">
     <p class="sec-p"><span class="t" lang="my">Akkhara မှာ စာလုံးပေါင်းမှားတာ၊ ကိုယ်ရိုက်ချင်တဲ့ စကားလုံး မတွေ့တာမျိုး ရှိရင် ပြောပြခဲ့ပါဦး။ ပေးတဲ့အကြံပြုချက်တိုင်းက Akkhara ကို ပိုကောင်းလာအောင် ကူညီပေးပါတယ်။</span><span class="t" lang="en">Found a wrong or missing word? Tell us here. That’s how Akkhara gets better.</span></p>
     <form class="leaf leaf-form" id="fb-form" novalidate>
       <span class="hole hole-l" aria-hidden="true"></span>
@@ -313,10 +318,37 @@
         <div class="fb-send fb-wide">
           <button type="submit" class="send" id="fb-send"><svg class="ic"><use href="#i-send"/></svg><span class="t" lang="my">အကြံပြုချက် ပို့မယ်</span><span class="t" lang="en">Send</span></button>
           <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
-          <p class="fb-note"><span class="t" lang="my">နာမည်၊ email မမေးပါ။</span><span class="t" lang="en">We don’t ask for your name or email.</span> <a href="privacy.html"><span class="t" lang="my">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</span><span class="t" lang="en">Privacy</span></a></p>
+          <p class="fb-note"><span class="t" lang="my">နာမည်၊ email မမေးပါ။</span><span class="t" lang="en">We don’t ask for your name or email.</span> <a href="privacy.html">Privacy Policy</a></p>
         </div>
       </div>
     </form>
+    </div>
+    <div class="fb-pane" id="pane-contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+    <p class="sec-p"><span class="t" lang="my">မေးချင်တာ၊ ပြောချင်တာ၊ ပြဿနာ ရှိရင် ဒီမှာ ရေးပါ။ Email ကနေ ပြန်ဖြေပေးပါမယ်။</span><span class="t" lang="en">Questions, ideas or a problem? Write here and I’ll reply by email.</span></p>
+    <form class="leaf leaf-form" id="ct-form" novalidate>
+      <span class="hole hole-l" aria-hidden="true"></span>
+      <span class="hole hole-r" aria-hidden="true"></span>
+      <div class="fb-grid">
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">နာမည်</span><span class="t" lang="en">Name</span> <em class="opt"><span class="t" lang="my">(မဖြစ်မနေ မဟုတ်ပါ)</span><span class="t" lang="en">(optional)</span></em></span>
+          <span class="field"><input name="name" id="ct-name" maxlength="80" autocomplete="name"></span></label>
+        <label class="fb-row"><span class="fb-l">Email</span>
+          <span class="field"><input name="email" id="ct-email" type="email" maxlength="160" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></span></label>
+        <label class="fb-row"><span class="fb-l"><span class="t" lang="my">ဘယ်မှာ သုံးတာလဲ</span><span class="t" lang="en">Where</span> <em class="opt"><span class="t" lang="my">(မဖြစ်မနေ မဟုတ်ပါ)</span><span class="t" lang="en">(optional)</span></em></span>
+          <span class="field"><select name="platform" id="ct-platform">
+            <option value="">–</option><option value="mac">Mac</option><option value="windows">Windows</option><option value="android">Android</option><option value="ios">iPhone</option><option value="web">Website</option><option value="other">Other</option>
+          </select></span></label>
+        <label class="fb-row fb-wide"><span class="fb-l"><span class="t" lang="my">ပြောချင်တာ</span><span class="t" lang="en">Message</span></span>
+          <span class="field field-area"><textarea name="message" id="ct-message" maxlength="3000" rows="5"></textarea></span></label>
+        <div class="fb-check fb-wide" id="ct-check"></div>
+        <label class="fb-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="fb-send fb-wide">
+          <button type="submit" class="send" id="ct-send"><svg class="ic"><use href="#i-send"/></svg><span class="t" lang="my">ပို့မယ်</span><span class="t" lang="en">Send</span></button>
+          <p class="fb-status" id="ct-status" role="status" aria-live="polite"></p>
+          <p class="fb-note"><span class="t" lang="my">Email ကို ပြန်ဖြေဖို့ပဲ သုံးပါတယ်။</span><span class="t" lang="en">Your email is used only to reply.</span> <a href="privacy.html">Privacy Policy</a></p>
+        </div>
+      </div>
+    </form>
+    </div>
   </section>
 
 </main>
@@ -325,7 +357,7 @@
   <div class="kanote" aria-hidden="true"></div>
   <div class="cover-in">
     <span class="mark"><img class="mark-logo" src="logo-64.png" srcset="logo-128.png 2x" width="40" height="40" alt=""><span class="mark-my" lang="my">အက္ခရာ</span><span class="mark-en">Akkhara</span></span>
-    <a class="foot-link" href="privacy.html"><span class="t" lang="my">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</span><span class="t" lang="en">Privacy</span></a>
+    <a class="foot-link" href="privacy.html">Privacy Policy</a>
     <a class="foot-link foot-git" href="https://github.com/KaungMyatSoe13/akkhara"><svg class="ic"><use href="#i-git"/></svg>GitHub</a>
   </div>
 </footer>

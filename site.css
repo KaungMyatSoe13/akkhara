@@ -96,7 +96,7 @@ kbd.wide { min-width: 3.6em; }
 .mark-my { font: 700 30px/1.4 var(--my); }
 .mark-en { font: 600 13px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 4px; }
 .nav { display: flex; gap: 26px; margin-left: auto; }
-.nav a { text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.nav a { white-space: nowrap; text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .nav a:hover { border-color: var(--on-red); }
 .nav [lang="my"] { font-size: 17px; }
 .langs { display: flex; border: 1px solid oklch(0.96 0.03 80 / 0.5); border-radius: 999px; padding: 2px; }
@@ -122,6 +122,8 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 
 .stage { margin-top: clamp(68px, 5.4vw, 80px); position: relative; }
 @media (min-width: 1000px) { h1 br { display: none; } }
+.nw { white-space: nowrap; }
+@media (max-width: 480px) { h1 { font-size: 9.6vw; } }
 
 /* ------------------------------------------------ the palm leaf */
 .leaf {
@@ -257,6 +259,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .hero-cta .dl { margin: 0; }
 .platforms { margin: 0; font-size: 15px; color: var(--on-board-soft); }
 .platforms [lang="my"] { font-size: 16px; }
+.platforms .t { white-space: nowrap; }
 .beta { display: inline-block; margin-right: 6px; padding: 1px 9px; border: 1px solid var(--gold-dim); border-radius: 999px; font: 600 13px/1.4 var(--ui); color: var(--on-board-soft); vertical-align: 1px; }
 .beta-note { font-size: 15px; text-wrap: balance; }
 .beta-note [lang="my"] { font-size: 16px; }
@@ -405,6 +408,14 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .sec-p [lang="my"] { font-size: 17.5px; line-height: 1.85; }
 .leaf-form { margin: 0; border-radius: 28px / 72px; padding: 40px 110px 34px; }
 .leaf-form .hole-l { left: 46px; } .leaf-form .hole-r { right: 46px; }
+/* feedback: two forms, switched by a pill (Suggest a word / Contact me) */
+.fb-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: -4px 0 26px; background: var(--board-up); border: 1px solid var(--board-line); border-radius: 999px; }
+.fb-tabs button { white-space: nowrap; border: 0; background: none; color: var(--on-board-soft); font: 600 15px/1.3 var(--ui); padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+.fb-tabs button [lang="my"] { font: 600 16px/1.5 var(--my); }
+.fb-tabs button:hover { color: var(--on-board); }
+.fb-tabs button[aria-selected="true"] { background: var(--gold); color: var(--board); }
+.fb-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fb-pane > .sec-p { margin-top: 0; }
 .fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
 .fb-wide { grid-column: 1 / -1; }
 .fb-row { display: grid; gap: 6px; }
@@ -459,6 +470,11 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .foot-git { margin-left: 0; }
 
 /* ------------------------------------------------ smaller screens */
+@media (max-width: 960px) {
+  .mark-en { display: none; }
+  .nav { gap: 18px; }
+  .cover-in { gap: 18px; }
+}
 @media (max-width: 1100px) {
   :root { --hole-x: 160px; }
   .leaf-body { padding-inline: 80px; }
@@ -515,6 +531,9 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
   .leaf-form { padding: 40px 24px 28px; border-radius: 22px / 40px; --edge: 2px; }
   .leaf-form .hole { top: 22px; margin-top: 0; width: 12px; height: 12px; } .leaf-form .hole-l { left: 16px; } .leaf-form .hole-r { right: 16px; }
   .fb-grid { grid-template-columns: minmax(0, 1fr); }
+  .fb-tabs { display: flex; }
+  .fb-tabs button { flex: 1 1 0; padding: 10px 8px; font-size: 14.5px; }
+  .fb-tabs button [lang="my"] { font-size: 15px; }
   .fb-note { margin-left: 0; }
 }
 
