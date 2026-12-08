@@ -303,75 +303,111 @@
     addEventListener("hashchange", fromHash);
   }
 
-  // ------------------------------------------------------------ feedback
-  const API = "https://api.k-the.dev/akkhara/v1/feedback";
-  const fb = { form: $("#fb-form"), status: $("#fb-status"), send: $("#fb-send"), wrong: $("#wrong") };
+  // ------------------------------------------------------------ feedback & contact (two forms, one tab each)
+  const API = "https://api.k-the.dev/akkhara/v1/";
+  const fbTabs = [$("#tab-word"), $("#tab-contact")], fbPanes = [$("#pane-word"), $("#pane-contact")];
+  function showForm(i) {
+    fbTabs.forEach((t, j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; fbPanes[j].hidden = i !== j; });
+  }
+  fbTabs.forEach((t, i) => {
+    t.addEventListener("click", () => showForm(i));
+    t.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault(); const n = i === 0 ? 1 : 0; showForm(n); fbTabs[n].focus();
+    });
+  });
+  function formFromHash() { if (location.hash === "#contact") { showForm(1); $("#feedback").scrollIntoView(); } }
+  formFromHash(); addEventListener("hashchange", formFromHash);
+
   const opened = Date.now();
-  fb.wrong.addEventListener("click", () => {     // "Wrong word?" under the demo: fill in what was typed
+  $("#wrong").addEventListener("click", () => {     // "Wrong word?" under the demo: fill in what was typed
+    showForm(0);
     $("#fb-typed").value = S.typed.trim() || S.prev.trim();
     $("#fb-got").value = S.cands[S.sel] || "";
     $("#fb-platform").value = "web";
     setTimeout(() => $("#fb-expected").focus({ preventScroll: true }), 500);
   });
-  function say(state, my, en) { fb.status.dataset.state = state; fb.status.innerHTML = T(my, en); }
 
-  // Cloudflare's bot check (Turnstile). Loaded only once someone starts using the form; most people see nothing.
+  // Cloudflare's bot check (Turnstile). Loaded only once someone starts using a form; most people see nothing.
   const SITEKEY = "0x4AAAAAAGkbxy1wJI8bDIFN";
-  let check = { token: "", id: null, loading: null };
-  function loadCheck() {
-    if (check.loading) return check.loading;
-    check.loading = new Promise((ok, fail) => {
+  let tsLoading = null;
+  function loadTurnstile() {
+    if (tsLoading) return tsLoading;
+    tsLoading = new Promise((ok, fail) => {
       window.akkCheckReady = ok;
       const sc = document.createElement("script");
       sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=akkCheckReady&render=explicit";
       sc.async = true;
-      sc.onerror = () => { check.loading = null; fail(new Error("check")); };
+      sc.onerror = () => { tsLoading = null; fail(new Error("check")); };
       document.head.appendChild(sc);
-    }).then(() => {
-      check.id = window.turnstile.render("#fb-check", {
-        sitekey: SITEKEY, action: "feedback", appearance: "interaction-only", "response-field": false,
-        callback: (t) => { check.token = t; },
-        "expired-callback": () => { check.token = ""; },
-        "error-callback": () => { check.token = ""; },
-      });
     });
-    return check.loading;
+    return tsLoading;
   }
-  async function checkToken() {
-    await loadCheck();
-    for (let i = 0; i < 60 && !check.token; i++) await new Promise((r) => setTimeout(r, 250));   // up to 15 s
-    return check.token;
+  function botCheck(where, action) {
+    const c = { token: "", id: null, ready: null };
+    c.load = () => c.ready || (c.ready = loadTurnstile().then(() => {
+      c.id = window.turnstile.render(where, {
+        sitekey: SITEKEY, action, appearance: "interaction-only", "response-field": false,
+        callback: (t) => { c.token = t; }, "expired-callback": () => { c.token = ""; }, "error-callback": () => { c.token = ""; },
+      });
+    }).catch((e) => { c.ready = null; throw e; }));
+    c.get = async () => {
+      await c.load();
+      for (let i = 0; i < 60 && !c.token; i++) await new Promise((r) => setTimeout(r, 250));   // up to 15 s
+      return c.token;
+    };
+    c.reset = () => { if (c.id !== null && window.turnstile) { c.token = ""; window.turnstile.reset(c.id); } };   // each check works once
+    return c;
   }
-  fb.form.addEventListener("focusin", () => loadCheck().catch(() => {}), { once: true });
-  fb.form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const v = Object.fromEntries(new FormData(fb.form));
-    if (!v.expected.trim() && !v.message.trim()) {
+
+  /** One form: checks what's needed, sends it, says how it went. */
+  function wire({ form, send, status, path, action, check: needs, thanks, extra }) {
+    const bc = botCheck("#" + form.querySelector(".fb-check").id, action);
+    const say = (state, my, en) => { status.dataset.state = state; status.innerHTML = T(my, en); };
+    form.addEventListener("focusin", () => bc.load().catch(() => {}), { once: true });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(form));
+      if (!needs(v, say)) return;
+      send.disabled = true;
+      say("", "ပို့နေတယ်…", "Sending…");
+      let code = 0;
+      try {
+        const cf = await bc.get().catch(() => "");
+        if (!cf) { code = 403; throw new Error("check"); }
+        const r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...v, ...(extra || {}), cf, lang: root.dataset.lang, t: Date.now() - opened }) });
+        code = r.status;
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        say("ok", ...thanks);
+      } catch (err) {
+        if (code === 422) say("error", "Link တွေ များလွန်းတယ်။ ဖယ်ပြီး ပြန်ပို့ပါ။", "Please take out the links, then send again.");
+        else if (code === 429) say("error", "ခဏ စောင့်ပြီး ပြန်ပို့ပါ။", "Too many at once. Wait a minute and try again.");
+        else if (code === 403) say("error", "Robot မဟုတ်ကြောင်း စစ်လို့ မရသေးပါ။ အပေါ်က အကွက်ကို စစ်ပြီး ပြန်ပို့ပါ။", "We couldn’t check you’re not a robot. Complete the check above and try again.");
+        else if (code === 400) say("error", "Email နဲ့ ပြောချင်တာကို စစ်ပြီး ပြန်ပို့ပါ။", "Please check your email address and message.");
+        else say("error", "မပို့နိုင်သေးပါ။ internet စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
+      }
+      bc.reset();
+      send.disabled = false;
+    });
+  }
+  wire({ form: $("#fb-form"), send: $("#fb-send"), status: $("#fb-status"), path: "feedback", action: "feedback",
+    check: (v, say) => {
+      if (v.expected.trim() || v.message.trim()) return true;
       say("error", "ဘာထွက်စေချင်လဲ (သို့) တခြား ပြောချင်တာ တစ်ခုခု ရေးပေးပါ။", "Please fill in what you wanted, or write a message.");
-      $("#fb-expected").focus();
-      return;
-    }
-    fb.send.disabled = true;
-    say("", "ပို့နေတယ်…", "Sending…");
-    let status = 0;
-    try {
-      const cf = await checkToken().catch(() => "");
-      if (!cf) { status = 403; throw new Error("check"); }
-      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, cf, lang: root.dataset.lang, t: Date.now() - opened }) });
-      status = r.status;
-      if (!r.ok) throw new Error(r.status);
-      fb.form.reset();
-      say("ok", "ရပြီ၊ ကျေးဇူးပါ။ ဒါနဲ့ Akkhara ကို ပြင်ပါမယ်။", "Got it, thank you. We’ll use it to fix Akkhara.");
-    } catch (err) {
-      if (status === 422) say("error", "Link တွေ မထည့်ပါနဲ့။ ဖယ်ပြီး ပြန်ပို့ပါ။", "Please take out any links, then send again.");
-      else if (status === 429) say("error", "ခဏ စောင့်ပြီး ပြန်ပို့ပါ။", "Too many at once. Wait a minute and try again.");
-      else if (status === 403) say("error", "Robot မဟုတ်ကြောင်း စစ်လို့ မရသေးပါ။ အပေါ်က အကွက်ကို စစ်ပြီး ပြန်ပို့ပါ။", "We couldn’t check you’re not a robot. Complete the check above and try again.");
-      else say("error", "မပို့နိုင်သေးပါ။ internet စစ်ပြီး ပြန်စမ်းပါ။", "Couldn’t send it. Check your internet and try again.");
-    }
-    if (check.id !== null && window.turnstile) { check.token = ""; window.turnstile.reset(check.id); }   // each check works once
-    fb.send.disabled = false;
-  });
+      $("#fb-expected").focus(); return false;
+    },
+    thanks: ["ရပြီ၊ ကျေးဇူးပါ။ ဒါနဲ့ Akkhara ကို ပြင်ပါမယ်။", "Got it, thank you. We’ll use it to fix Akkhara."] });
+  wire({ form: $("#ct-form"), send: $("#ct-send"), status: $("#ct-status"), path: "contact", action: "contact",
+    check: (v, say) => {
+      if (!/^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]{2,}$/.test(v.email.trim())) {
+        say("error", "ပြန်ဖြေနိုင်အောင် email မှန်မှန် ထည့်ပေးပါ။", "Please enter your email so I can reply."); $("#ct-email").focus(); return false;
+      }
+      if (v.message.trim().length < 2) { say("error", "ပြောချင်တာ ရေးပေးပါ။", "Please write a message."); $("#ct-message").focus(); return false; }
+      return true;
+    },
+    thanks: ["ရပြီ၊ ကျေးဇူးပါ။ Email ကနေ ပြန်ဖြေပေးပါမယ်။", "Sent, thank you. I’ll reply by email."] });
 
   setLang(saved === "en" || saved === "my" ? saved : "my");
   render();
