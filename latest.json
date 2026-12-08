@@ -7,11 +7,11 @@
     "notes": "Akkhara for Mac 0.3.0: all platforms now share one version number"
   },
   "windows": {
-    "version": "0.1.2",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.1.2/Akkhara-windows-setup.exe",
-    "sha256": "a601aaee2582105cdc4ca448b23ae630f4aa18db953ae264241cdb7256131e1e",
-    "sig": "skL5EgFu2Xa3R0U5AscbLLOW9rdySEu1mHCXOvjs3NzeL5njw6hFfB1T/B5spGCJDRNySQcAcpb1wbUS3Us7Aw==",
-    "notes": "Akkhara for Windows 0.1.2 (test version): the installer asks once whether to turn on Help improve Akkhara (Yes / No)"
+    "version": "0.3.0",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.3.0/Akkhara-windows-setup.exe",
+    "sha256": "e0a98c6200b3d611dd7196f625383158d90d4840418333ef1028b3a8bb5ff555",
+    "sig": "jDAzlZ53491p2kUE4dRCEHa96NYDTQhxYFdfHDdYatCrnOTm2Qs6l30x8RbngEVeFFjJEq4HCI+7pFS2iek7Dg==",
+    "notes": "Akkhara for Windows 0.3.0 (test version): all platforms now share one version number"
   },
   "android": {
     "version": "0.1.3",
