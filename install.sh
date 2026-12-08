@@ -77,10 +77,10 @@ main() {
     print -r -- ""
     print -r -- "  One more step: add it in System Settings (opening now)."
     print -r -- "  Keyboard → Input Sources → Edit… → + → Burmese → Akkhara → Add"
-    print -r -- "  Then press Control-Space to choose Akkhara."
+    print -r -- "  Then press the 🌐 (fn) key, or Control-Space, to choose Akkhara."
     open "x-apple.systempreferences:com.apple.Keyboard-Settings.extension"
   else
-    print -r -- "Done. Press Control-Space to switch between Akkhara and your other keyboard."
+    print -r -- "Done. Press the 🌐 (fn) key, or Control-Space, to switch between Akkhara and your other keyboard."
   fi
 }
 
