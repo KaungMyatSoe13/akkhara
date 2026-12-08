@@ -257,6 +257,9 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .hero-cta .dl { margin: 0; }
 .platforms { margin: 0; font-size: 15px; color: var(--on-board-soft); }
 .platforms [lang="my"] { font-size: 16px; }
+.beta { display: inline-block; margin-right: 6px; padding: 1px 9px; border: 1px solid var(--gold-dim); border-radius: 999px; font: 600 13px/1.4 var(--ui); color: var(--on-board-soft); vertical-align: 1px; }
+.beta-note { font-size: 15px; text-wrap: balance; }
+.beta-note [lang="my"] { font-size: 16px; }
 
 .cmd {
   display: flex; align-items: stretch;
