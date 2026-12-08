@@ -113,11 +113,14 @@
       <ol class="steps">
         <li>
           <span class="num" lang="my">၁</span>
-          <p><span class="t" lang="my">Terminal (Applications → Utilities) ဖွင့်ပြီး ဒီစာကြောင်းကို paste လုပ်၊ Return နှိပ်ပါ။</span><span class="t" lang="en">Open Terminal (Applications → Utilities), paste this line and press Return.</span></p>
+          <p><span class="t" lang="my"><kbd>⌘</kbd> <kbd class="wide">space</kbd> နှိပ်၊ <b>Terminal</b> လို့ ရိုက်ပြီး Return နှိပ်ပါ။</span><span class="t" lang="en">Press <kbd>⌘</kbd> <kbd class="wide">space</kbd>, type <b>Terminal</b> and press Return.</span></p>
+          <figure class="shot"><img src="art/install/mac-1-spotlight.webp" width="640" height="165" alt="Spotlight search with Terminal typed and the Terminal app highlighted" loading="lazy" decoding="async"></figure>
+          <p><span class="t" lang="my">ဒီစာကြောင်းကို copy ယူ၊ Terminal ထဲ paste လုပ် (<kbd>⌘</kbd> <kbd>V</kbd>) ပြီး Return နှိပ်ပါ။</span><span class="t" lang="en">Copy this line, paste it into Terminal (<kbd>⌘</kbd> <kbd>V</kbd>) and press Return.</span></p>
           <div class="cmd cmd-main">
             <code id="cmd-install">curl -fsSL https://kaungmyatsoe13.github.io/akkhara/install.sh | zsh</code>
             <button type="button" class="copy-cmd" data-copy="cmd-install"><svg class="ic"><use href="#i-copy"/></svg><span class="t" lang="my">ကူးယူမယ်</span><span class="t" lang="en">Copy</span></button>
           </div>
+          <figure class="shot"><img src="art/install/mac-1-terminal.webp" width="940" height="135" alt="Terminal window with the install line pasted" loading="lazy" decoding="async"></figure>
           <p class="tag-meta">
             <span class="t" lang="my">macOS 13+ · Apple silicon၊ Intel</span><span class="t" lang="en">macOS 13+ · Apple silicon, Intel</span>
             · <a id="mac-zip" href="https://github.com/KaungMyatSoe13/akkhara/releases"><span class="t" lang="my">.zip download လုပ်မယ်</span><span class="t" lang="en">download .zip</span> (8 MB)</a>
@@ -125,12 +128,29 @@
         </li>
         <li>
           <span class="num" lang="my">၂</span>
-          <p><span class="t" lang="my">System Settings ပွင့်လာရင် အောက်ပါအတိုင်း တစ်ခါပဲ လုပ်ပေးပါ။</span><span class="t" lang="en">If System Settings opens, add it once:</span></p>
-          <p class="path">Keyboard → Input Sources → Edit… → <b>+</b> → Burmese → <b>Akkhara</b> → Add</p>
+          <p><span class="t" lang="my">System Settings ပွင့်လာရင် Akkhara ကို တစ်ခါပဲ ထည့်ပေးပါ။</span><span class="t" lang="en">If System Settings opens, add Akkhara once:</span></p>
+          <ol class="sub">
+            <li>
+              <p><span class="t" lang="my">Input Sources ဘေးက <b>Edit…</b> ကို နှိပ်ပါ။</span><span class="t" lang="en">Click <b>Edit…</b> next to Input Sources.</span></p>
+              <figure class="shot"><img src="art/install/mac-2-edit.webp" width="507" height="150" alt="Keyboard settings with the Edit button next to Input Sources marked" loading="lazy" decoding="async"></figure>
+            </li>
+            <li>
+              <p><span class="t" lang="my">ဘယ်ဘက် အောက်ခြေက <b>+</b> ကို နှိပ်ပါ။</span><span class="t" lang="en">Click <b>+</b> at the bottom left.</span></p>
+              <figure class="shot narrow"><img src="art/install/mac-2-plus.webp" width="200" height="210" alt="Input Sources list with the plus button at the bottom left marked" loading="lazy" decoding="async"></figure>
+            </li>
+            <li>
+              <p><span class="t" lang="my">Search မှာ <b>Burmese</b> ရိုက်၊ <b>Akkhara</b> ကို ရွေးပြီး <b>Add</b> နှိပ်ပါ။ ပြီးရင် <b>Done</b> နှိပ်ပါ။</span><span class="t" lang="en">Type <b>Burmese</b> in the search box, choose <b>Akkhara</b> and click <b>Add</b>. Then click <b>Done</b>.</span></p>
+              <figure class="shot"><img src="art/install/mac-2-add.webp" width="547" height="392" alt="Language list: Burmese searched, Akkhara selected, Add button marked" loading="lazy" decoding="async"></figure>
+            </li>
+          </ol>
         </li>
         <li>
           <span class="num" lang="my">၃</span>
-          <p><span class="t" lang="my"><kbd>⌃</kbd> <kbd class="wide">space</kbd> နှိပ်ပြီး Akkhara ကို ရွေး၊ ဘယ် app မှာမဆို ရိုက်ရုံပဲ။</span><span class="t" lang="en">Press <kbd>⌃</kbd> <kbd class="wide">space</kbd> to choose Akkhara, then type in any app.</span></p>
+          <p><span class="t" lang="my">Keyboard ပြောင်းဖို့ <kbd class="wide">🌐 fn</kbd> ကို နှိပ်ပါ။ (သို့) menu bar က keyboard icon ကို နှိပ်ပြီး <b>Akkhara</b> ကို ရွေးပါ။ ပြီးရင် ဘယ် app မှာမဆို ရိုက်ရုံပဲ။</span><span class="t" lang="en">To switch, press <kbd class="wide">🌐 fn</kbd>, or click the keyboard icon in the menu bar and choose <b>Akkhara</b>. Then type in any app.</span></p>
+          <figure class="shot narrow"><img src="art/install/mac-3-menu.webp" width="280" height="225" alt="Menu bar keyboard menu open with Akkhara marked" loading="lazy" decoding="async"></figure>
+          <p class="path"><span class="t" lang="my">Akkhara ဖွင့်ထားရင် menu bar မှာ ဒီ icon ပေါ်မယ်:</span><span class="t" lang="en">When Akkhara is on, the menu bar shows this icon:</span> <img class="shot-inline" src="art/install/mac-3-icon.webp" width="125" height="33" alt="Akkhara icon in the menu bar"></p>
+          <p class="path"><span class="t" lang="my"><kbd>🌐</kbd> နှိပ်ရင် emoji ပေါ်လာလား? System Settings → Keyboard → <b>Press 🌐 key to</b> မှာ <b>Change Input Source</b> ကို ရွေးပါ။ 🌐 key မရှိရင် <kbd>⌃</kbd> <kbd class="wide">space</kbd> ကို သုံးပါ။</span><span class="t" lang="en">Does <kbd>🌐</kbd> open emoji instead? In System Settings → Keyboard, set <b>Press 🌐 key to</b> → <b>Change Input Source</b>. No 🌐 key? Use <kbd>⌃</kbd> <kbd class="wide">space</kbd>.</span></p>
+          <figure class="shot"><img src="art/install/mac-3-globe.webp" width="507" height="125" alt="Keyboard settings: Press globe key to, set to Change Input Source" loading="lazy" decoding="async"></figure>
         </li>
       </ol>
       <details class="more">
