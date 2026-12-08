@@ -7,11 +7,11 @@
     "notes": "Akkhara for Mac 0.3.1: Credits & licences in the input menu (works offline)"
   },
   "windows": {
-    "version": "0.3.0",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.3.0/Akkhara-windows-setup.exe",
-    "sha256": "e0a98c6200b3d611dd7196f625383158d90d4840418333ef1028b3a8bb5ff555",
-    "sig": "jDAzlZ53491p2kUE4dRCEHa96NYDTQhxYFdfHDdYatCrnOTm2Qs6l30x8RbngEVeFFjJEq4HCI+7pFS2iek7Dg==",
-    "notes": "Akkhara for Windows 0.3.0 (test version): all platforms now share one version number"
+    "version": "0.3.1",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/windows-v0.3.1/Akkhara-windows-setup.exe",
+    "sha256": "a17e951b5836a79217f0d94cbb4cf1e337e1546c8d2c37f2c499c2c9c40ca4f3",
+    "sig": "D5CV4Y3cZeRIrci7eMfLzTX1YyN5YO7qq/ec2WVzgCjuGIlnH306jd8Gg8hVjTVYF0atjUfMibxP4sPcdXHKBQ==",
+    "notes": "Akkhara for Windows 0.3.1 (beta): Credits & licences button in Akkhara Settings; full licence notices in LICENSES.txt"
   },
   "android": {
     "version": "0.3.0",
