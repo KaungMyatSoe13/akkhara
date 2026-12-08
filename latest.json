@@ -14,10 +14,10 @@
     "notes": "Akkhara for Windows 0.3.0 (test version): all platforms now share one version number"
   },
   "android": {
-    "version": "0.1.3",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.1.3/Akkhara-android.apk",
-    "sha256": "3870df2b814c4311d3b8690e2c7a2e75763f8ffc4ce2cd118aa9dd25dbfe7f16",
-    "sig": "wDCc531EiaFg6mEp0HkcirMlM50s9Mf/oGIWEEhOLERH7XnjXJnfRu5g6uFy1fNSpktD65ggfcfeUwgNTS6OAg==",
-    "notes": "Akkhara for Android 0.1.3 (test version): keyboard sits right in dark mode, typing fixed on Android 7.0, updates work on Android 7.0, English words in the app's Burmese text"
+    "version": "0.3.0",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/android-v0.3.0/Akkhara-android.apk",
+    "sha256": "8d8adf7e117218d1827dd83688d2904f7a9acb6d1ecd374bd63d9cf702446d91",
+    "sig": "RXu/UdSttND6BBlk1E1jg3v5aL3RQJXwkCWFXADHmU++hGn/o/FrM4RZ6SAxK2VHlp7w1F5mGeoqKlJjbuSwAg==",
+    "notes": "Akkhara for Android 0.3.0 (test version): all platforms now share one version number"
   }
 }
