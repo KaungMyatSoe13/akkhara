@@ -11,6 +11,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="site.css">
 <script src="lang.js"></script>
+<script src="count.js" defer></script>
 </head>
 <body>
 <header class="cover">
@@ -67,12 +68,23 @@
   </section>
 
   <section>
+    <h2><span class="t" lang="my">ဒီ website</span><span class="t" lang="en">This website</span></h2>
+    <p><span class="t" lang="my">လာကြည့်တဲ့သူ ဘယ်လောက်ရှိလဲ၊ download ဘယ်နှစ်ခါ နှိပ်လဲ သိဖို့ ဒီ website က ရေတွက်တာလေးတွေ လုပ်တယ်။ App တွေကတော့ ဒါတွေ ဘာမှ မပို့ဘူး။</span><span class="t" lang="en">To know how many people visit and download, this website counts a few things. The apps send none of this.</span></p>
+    <ul>
+      <li><span class="t" lang="my">Page ကြည့်တာ၊ download button နှိပ်တာ၊ install line ကူးတာ၊ စမ်းရိုက်ကြည့်တာကို နေ့စဉ် အရေအတွက်အဖြစ်ပဲ သိမ်းတယ်။</span><span class="t" lang="en">Page views, download buttons pressed, the install line copied, and the demo used, kept only as counts per day.</span></li>
+      <li><span class="t" lang="my">အဲဒီ အရေအတွက်နဲ့အတူ နိုင်ငံ၊ device အမျိုးအစား (ဥပမာ Android) နဲ့ ဘယ် website ကနေ လာလဲ (website နာမည်ပဲ၊ ဥပမာ facebook.com) ကိုပဲ သိမ်းတယ်။</span><span class="t" lang="en">With the counts we keep only the country, the kind of device (for example “Android”) and the website you came from (its name only, for example facebook.com).</span></li>
+      <li><span class="t" lang="my">Cookie မသုံးဘူး။ IP လိပ်စာ၊ ID စတဲ့ ကိုယ့်ကို ခွဲသိနိုင်တာ ဘာမှ မသိမ်းဘူး။ တစ်နေ့ တစ်ယောက်ကို တစ်ခါပဲ ရေတွက်ဖို့ browser ထဲမှာ ဒီနေ့ ရက်စွဲကိုပဲ မှတ်ထားတယ်။</span><span class="t" lang="en">No cookies, and nothing that could tell you apart: no IP address, no id. To count each visitor once a day, your browser remembers only today’s date.</span></li>
+      <li><span class="t" lang="my">Browser မှာ “Do Not Track” (သို့) Global Privacy Control ဖွင့်ထားရင် ဘာမှ မရေတွက်ဘူး။</span><span class="t" lang="en">If your browser has “Do Not Track” or Global Privacy Control turned on, nothing is counted.</span></li>
+      <li><span class="t" lang="my">ရွေးထားတဲ့ ဘာသာစကားကိုလည်း browser ထဲမှာ မှတ်ထားတယ်။</span><span class="t" lang="en">Your browser also remembers your language choice.</span></li>
+    </ul>
+  </section>
+
+  <section>
     <h2><span class="t" lang="my">ဘယ်မှာ သိမ်းလဲ၊ ဘာအတွက် သုံးလဲ</span><span class="t" lang="en">Where it’s kept, and what it’s for</span></h2>
     <ul>
       <li><span class="t" lang="my">Akkhara ရဲ့ server (api.k-the.dev) ဟာ Cloudflare ပေါ်မှာ ရှိတယ်။ IP လိပ်စာ မသိမ်းပါ။ တစ်ပြိုင်နက် အများကြီး မဝင်လာအောင် Cloudflare က connection တစ်ခုစီကနေ ဝင်လာတာကို တစ်မိနစ်စာ memory ထဲမှာပဲ ရေတွက်တယ်။ Cloudflare နဲ့ GitHub က သူတို့ မူဝါဒအတိုင်း နည်းပညာဆိုင်ရာ log တွေ ခဏ သိမ်းနိုင်တယ်။</span><span class="t" lang="en">Akkhara’s server (api.k-the.dev) runs on Cloudflare. We don’t store IP addresses. To stop floods, Cloudflare counts requests from each connection for one minute, in memory only. Cloudflare and GitHub (which host the server, website and downloads) may keep short-lived technical logs under their own policies.</span></li>
-      <li><span class="t" lang="my">Akkhara ရဲ့ အဘိဓာန် ပိုကောင်းအောင် လုပ်ဖို့ပဲ သုံးတယ်။ ကိုယ်ရေး အချက်အလက် မပါတဲ့ စကားလုံး စာရင်းတွေကို open source အဘိဓာန်ထဲ ထည့်နိုင်တယ်။</span><span class="t" lang="en">It’s used only to make Akkhara’s dictionary better. Word lists (which contain nothing personal) may become part of the open-source dictionary.</span></li>
+      <li><span class="t" lang="my">စကားလုံးတွဲနဲ့ form တွေကို Akkhara ရဲ့ အဘိဓာန် ပိုကောင်းအောင် လုပ်ဖို့ပဲ သုံးတယ်။ ကိုယ်ရေး အချက်အလက် မပါတဲ့ စကားလုံး စာရင်းတွေကို open source အဘိဓာန်ထဲ ထည့်နိုင်တယ်။ Website အရေအတွက်တွေကို လူဘယ်လောက် သုံးလဲ သိဖို့ပဲ သုံးတယ်။</span><span class="t" lang="en">Word pairs and feedback are used only to make Akkhara’s dictionary better. Word lists (which contain nothing personal) may become part of the open-source dictionary. The website counts are used only to see how many people use Akkhara.</span></li>
       <li><span class="t" lang="my">ဘယ်တော့မှ မရောင်းဘူး၊ ကြော်ငြာ မရှိဘူး။</span><span class="t" lang="en">Never sold. No ads.</span></li>
-      <li><span class="t" lang="my">ဒီ website မှာ cookie နဲ့ analytics မရှိပါ။ ရွေးထားတဲ့ ဘာသာစကားကိုပဲ browser ထဲမှာ မှတ်ထားတယ်။</span><span class="t" lang="en">This website has no cookies and no analytics. It only remembers your language choice in your browser.</span></li>
     </ul>
   </section>
 
