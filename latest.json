@@ -1,10 +1,10 @@
 {
   "mac": {
-    "version": "0.3.0",
-    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.3.0/Akkhara-mac.zip",
-    "sha256": "071a9bbb3244fd6cd075c3119bb2d24145f4f08a7d5343ded23c703d9aa153d6",
-    "sig": "xbDx3n8S3Mogx4Eubpvc4GlQ2KCj4Qe3GXgRtCoO7UPLhoMbxLjJ302vNT/WEUL7PJBINEPSsCyeYzWunxhIAw==",
-    "notes": "Akkhara for Mac 0.3.0: all platforms now share one version number"
+    "version": "0.3.1",
+    "url": "https://github.com/KaungMyatSoe13/akkhara/releases/download/mac-v0.3.1/Akkhara-mac.zip",
+    "sha256": "c7c9f93682b958ebd7bf7a2956aa41a04ca996ee55aaae919831e41591e37b7b",
+    "sig": "FYkAHZPerMqOYuAcizjoGMrYAysSYQT/QQp0VddVtCDlAqV9jMQ7PQ3usxDIxHFzWMOxImmqx/nw/imfaBpxCQ==",
+    "notes": "Akkhara for Mac 0.3.1: Credits & licences in the input menu (works offline)"
   },
   "windows": {
     "version": "0.3.0",

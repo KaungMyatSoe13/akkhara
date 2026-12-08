@@ -467,7 +467,7 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .cover-foot .cover-in { min-height: 96px; flex-wrap: wrap; gap: 16px 32px; }
 .foot-link { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 .foot-link:hover { text-decoration: underline; }
-.foot-git { margin-left: 0; }
+.foot-git, .foot-link + .foot-link { margin-left: 0; }
 
 /* ------------------------------------------------ smaller screens */
 @media (max-width: 960px) {
@@ -560,4 +560,11 @@ h1 [lang="en"] { font-family: var(--latin); font-size: 0.8em; line-height: 1.1; 
 .doc ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
 .doc li::marker { color: var(--gold-dim); }
 .doc a { color: var(--on-board); }
+.doc .credits { gap: 14px; }
+.doc .credits b { color: var(--on-board); font-weight: 650; }
+.doc .fine { font-size: 14px; color: var(--on-board-soft); }
+.doc .fine [lang="my"] { font-size: 15px; }
+.doc code { font-size: 0.9em; }
+.shot figcaption { margin-top: 6px; font-size: 13px; color: var(--on-board-soft); }
+.shot figcaption [lang="my"] { font-size: 14px; }
 @media (max-width: 760px) { .leaf-doc { padding: 26px 28px; border-radius: 20px / 40px; } }
