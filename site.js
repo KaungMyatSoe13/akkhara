@@ -245,10 +245,6 @@
       $("#and-sum code").textContent = d.android.sha256;
       $("#and-sum").hidden = false;
     }
-    if (d.windows && /^[0-9a-f]{64}$/.test(d.windows.sha256 || "")) {
-      $("#win-sum code").textContent = d.windows.sha256;
-      $("#win-sum").hidden = false;
-    }
   }).catch(() => {});
 
   // ------------------------------------------------------------ download: one device at a time
