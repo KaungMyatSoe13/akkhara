@@ -5,11 +5,73 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://api.k-the.dev; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akkhara — Myanglish to Burmese for Mac and iPhone</title>
-<meta name="description" content="Type Myanglish, even chat style like ny kg lrr, and get Burmese script as you type. Free, works offline. For Mac now, iPhone soon.">
+<title>Akkhara — Myanglish to Burmese keyboard for Mac, Windows and Android</title>
+<meta name="description" content="Free Myanglish to Burmese (Myanmar Unicode) keyboard. Type chat-style like ny kg lrr and get နေကောင်းလား as you type. Works offline on Mac, Windows and Android; iPhone soon.">
+<meta name="keywords" content="Myanglish, Burmese keyboard, Myanmar keyboard, Myanglish to Burmese, Burmese typing, Myanmar Unicode, မြန်မာ keyboard, မြန်မာစာ ရိုက်">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://k-the.dev/akkhara/">
 <meta name="theme-color" content="#1c0c08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Akkhara">
+<meta property="og:url" content="https://k-the.dev/akkhara/">
 <meta property="og:title" content="Akkhara — အင်္ဂလိပ်လို ရိုက်၊ မြန်မာလို ထွက်">
-<meta property="og:description" content="Type Myanglish, get Burmese. Free and offline, for Mac now and iPhone soon.">
+<meta property="og:description" content="Type Myanglish, get Burmese. Free and offline, for Mac, Windows and Android.">
+<meta property="og:image" content="https://k-the.dev/akkhara/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Akkhara: ny kg lrr becomes နေကောင်းလား">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Akkhara — Myanglish to Burmese keyboard">
+<meta name="twitter:description" content="Type Myanglish, get Burmese. Free and offline, for Mac, Windows and Android.">
+<meta name="twitter:image" content="https://k-the.dev/akkhara/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://k-the.dev/akkhara/#app",
+      "name": "Akkhara",
+      "alternateName": ["အက္ခရာ", "Akkhara Myanglish keyboard"],
+      "url": "https://k-the.dev/akkhara/",
+      "image": "https://k-the.dev/akkhara/icon.png",
+      "description": "A free keyboard that turns Myanglish (Burmese written in English letters, including chat style like 'ny kg lrr') into Burmese script (Myanmar Unicode) as you type. It works fully offline.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Input method / keyboard",
+      "operatingSystem": "macOS 13+, Windows 10, Windows 11, Android",
+      "softwareVersion": "0.3.1",
+      "inLanguage": ["my", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://k-the.dev/akkhara/#get",
+      "license": "https://github.com/KaungMyatSoe13/akkhara/blob/main/LICENSE",
+      "author": { "@id": "https://k-the.dev/#person" },
+      "sameAs": ["https://github.com/KaungMyatSoe13/akkhara"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://k-the.dev/#person",
+      "name": "Kaung Myat Soe",
+      "url": "https://k-the.dev/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Akkhara?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Akkhara is a free keyboard that turns Myanglish, Burmese written in English letters, into Burmese script as you type. For example, typing 'ny kg lrr' gives နေကောင်းလား." } },
+        { "@type": "Question", "name": "How do I type Burmese with an English keyboard?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Install Akkhara, switch to it, and type Burmese words the way you would in a chat, in English letters. Akkhara shows a few Burmese choices; press a number or Space twice to pick one." } },
+        { "@type": "Question", "name": "Is Akkhara free, and does it need the internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Akkhara is free with no ads and will never be sold. It works fully offline: what you type stays on your device." } },
+        { "@type": "Question", "name": "Which devices does Akkhara work on?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Mac (macOS 13 or newer, Apple silicon and Intel), Windows 10 and 11, and Android. An iPhone version is coming soon." } },
+        { "@type": "Question", "name": "Does Akkhara type Unicode or Zawgyi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Akkhara types standard Myanmar Unicode, which works in every modern app and website." } }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/padauk-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -286,6 +348,16 @@
       <div><dt><span class="t" lang="my">အခမဲ့ အသုံးပြုနိုင်ပါတယ်</span><span class="t" lang="en">Free</span></dt><dd><span class="t" lang="my">Akkhara ကို အခမဲ့ အသုံးပြုနိုင်ပါတယ်။ ကြော်ငြာတွေလည်း မရှိပါဘူး။ အသုံးပြုဖို့အတွက် ငွေပေးစရာ မလိုပါဘူး။</span><span class="t" lang="en">Free, always. No ads, and it will never be sold.</span></dd></div>
       <div><dt><span class="t" lang="my">နေ့စဉ်သုံး မြန်မာစကား</span><span class="t" lang="en">Real Burmese</span></dt><dd><span class="t" lang="my">နေ့စဉ်သုံး မြန်မာစကားတွေနဲ့ chat မှာ အသုံးများတဲ့ အတိုကောက်တွေ အပါအဝင် မြန်မာဝါကျ 16 သန်းကို အခြေခံပြီး လေ့ကျင့်ထားပါတယ်။</span><span class="t" lang="en">Learned from 16 million sentences of everyday spoken Burmese, chat short forms included.</span></dd></div>
       <div><dt><span class="t" lang="my">သုံးလေလေ ပိုနားလည်လေလေ</span><span class="t" lang="en">Learns as you type</span></dt><dd><span class="t" lang="my">သုံးလေလေ Akkhara က ကိုယ်အသုံးများတဲ့ စကားလုံးတွေကို ပိုနားလည်လာလေလေပါပဲ။ ပထမဆုံး suggestion အစား တခြားစကားလုံးကို ရွေးလိုက်ရင် Akkhara က မှတ်သားထားပြီး နောက်တစ်ခါ အဲဒီစကားလုံးကို အရင်ဆုံး ပြပေးပါမယ်။ ဒီအချက်အလက်တွေကို ကိုယ့်စက်ထဲမှာပဲ သိမ်းထားပါတယ်။</span><span class="t" lang="en">The more you use it, the better it knows your words. Pick a word other than the first suggestion and Akkhara remembers it, so next time it comes first. This stays on your device.</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="colophon" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="sec-h"><span class="t" lang="my">မေးလေ့ရှိတဲ့ မေးခွန်းများ</span><span class="t" lang="en">Questions</span></h2>
+    <dl class="facts">
+      <div><dt><span class="t" lang="my">Myanglish ဆိုတာ ဘာလဲ</span><span class="t" lang="en">What is Myanglish?</span></dt><dd><span class="t" lang="my">မြန်မာစကားကို အင်္ဂလိပ်အက္ခရာနဲ့ ရေးတာပါ။ ဥပမာ ny kg lrr ဆိုရင် နေကောင်းလား ဖြစ်ပါတယ်။ Akkhara က အဲဒါကို မြန်မာစာ (Unicode) အဖြစ် ပြောင်းပေးပါတယ်။</span><span class="t" lang="en">Burmese written in English letters, like ny kg lrr for နေကောင်းလား. Akkhara turns it into Burmese script (Myanmar Unicode) as you type.</span></dd></div>
+      <div><dt><span class="t" lang="my">ဘယ်စက်တွေမှာ သုံးလို့ရလဲ</span><span class="t" lang="en">Which devices?</span></dt><dd><span class="t" lang="my">Mac (macOS 13 နဲ့ အထက်)၊ Windows 10၊ 11 နဲ့ Android မှာ သုံးနိုင်ပါတယ်။ iPhone အတွက် မကြာခင် ထွက်ပါမယ်။</span><span class="t" lang="en">Mac (macOS 13 or newer), Windows 10 and 11, and Android. iPhone is coming soon.</span></dd></div>
+      <div><dt><span class="t" lang="my">Unicode လား Zawgyi လား</span><span class="t" lang="en">Unicode or Zawgyi?</span></dt><dd><span class="t" lang="my">Myanmar Unicode နဲ့ ရိုက်ပေးပါတယ်။ ခေတ်သစ် app နဲ့ website တိုင်းမှာ မှန်မှန်ကန်ကန် ပေါ်ပါတယ်။</span><span class="t" lang="en">Standard Myanmar Unicode, so it shows correctly in every modern app and website.</span></dd></div>
+      <div><dt><span class="t" lang="my">app တိုင်းမှာ သုံးလို့ရလား</span><span class="t" lang="en">Does it work in every app?</span></dt><dd><span class="t" lang="my">ရပါတယ်။ Akkhara က keyboard ဖြစ်လို့ Messenger၊ Viber၊ browser၊ Word စတဲ့ စာရိုက်လို့ရတဲ့ နေရာတိုင်းမှာ သုံးနိုင်ပါတယ်။</span><span class="t" lang="en">Yes. Akkhara is a keyboard, so it works anywhere you can type: chat apps, browsers, documents.</span></dd></div>
     </dl>
   </section>
 
