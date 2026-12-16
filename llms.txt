@@ -1,6 +1,6 @@
 # Akkhara (အက္ခရာ)
 
-> Akkhara is a free keyboard that turns Myanglish (Burmese written in English letters) into Burmese script, Myanmar Unicode, as you type. It understands chat-style spelling: "ny kg lrr" becomes နေကောင်းလား. It works fully offline, has no ads and will never be sold. Made by Kaung Myat Soe.
+> Akkhara is a free Myanglish keyboard and Myanglish translator. It turns Myanglish (Burmese written in English letters) into Burmese script, Myanmar Unicode, as you type. It understands chat-style spelling: "ny kg lrr" becomes နေကောင်းလား. It works fully offline, has no ads and will never be sold. Made by Kaung Myat Soe.
 
 ## Key facts
 - What it does: type Burmese the way people chat in Latin letters, then pick from a few Burmese suggestions (press a number, or Space twice).
@@ -12,5 +12,6 @@
 
 ## Pages
 - [Home, live demo and downloads](https://k-the.dev/akkhara/): try typing Myanglish in the browser; install steps for each device.
+- [What is Myanglish?](https://k-the.dev/akkhara/myanglish.html): meaning, examples and common chat spellings of Myanglish (Burmese in English letters).
 - [Privacy policy](https://k-the.dev/akkhara/privacy.html)
 - [Credits and licences](https://k-the.dev/akkhara/credits.html)
